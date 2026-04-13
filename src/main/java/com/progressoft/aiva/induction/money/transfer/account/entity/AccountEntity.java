@@ -10,6 +10,7 @@ import java.math.BigDecimal;
  */
 @Data
 public class AccountEntity {
+    private final String uuid;
     private final String accountNumber;
     private final BigDecimal balance;
     private final String currency;
