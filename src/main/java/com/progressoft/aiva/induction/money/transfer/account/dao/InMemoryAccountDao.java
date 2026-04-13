@@ -3,6 +3,7 @@ package com.progressoft.aiva.induction.money.transfer.account.dao;
 import com.progressoft.aiva.induction.money.transfer.account.entity.AccountEntity;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @author By **Saif Al-Naimat**
@@ -21,5 +22,12 @@ public class InMemoryAccountDao implements AccountDao {
         accounts.removeIf(account -> account.getUuid().equals(accountEntity.getUuid()));
         accounts.add(accountEntity);
         return accountEntity;
+    }
+
+    @Override
+    public Optional<AccountEntity> find(String uuid) {
+        return accounts.stream()
+                .filter(accountEntity -> accountEntity.getUuid().equals(uuid))
+                .findFirst();
     }
 }

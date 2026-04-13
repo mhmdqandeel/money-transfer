@@ -1,15 +1,16 @@
 package com.progressoft.aiva.induction.money.transfer.account.dao;
 
 import com.progressoft.aiva.induction.money.transfer.account.entity.AccountEntity;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author By **Saif Al-Naimat**
@@ -17,6 +18,14 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  */
 class InMemoryAccountDaoTest {
 
+    private List<AccountEntity> accountStorage;
+    private AccountDao accountDao;
+
+    @BeforeEach
+    void setupAccountDao(){
+        accountStorage = new ArrayList<>();
+        accountDao = new InMemoryAccountDao(accountStorage);
+    }
 
     @Test
     void givenAccountEntity_WhenSave_thenAdd() {
@@ -26,9 +35,6 @@ class InMemoryAccountDaoTest {
                 BigDecimal.TEN,
                 "JOD"
         );
-
-        List<AccountEntity> accountStorage = new ArrayList<>();
-        AccountDao accountDao = new InMemoryAccountDao(accountStorage);
 
         accountDao.save(accountEntity);
 
@@ -56,9 +62,6 @@ class InMemoryAccountDaoTest {
                 "USD"
         );
 
-        List<AccountEntity> accountStorage = new ArrayList<>();
-        AccountDao accountDao = new InMemoryAccountDao(accountStorage);
-
         accountDao.save(originalAccount);
         accountDao.save(updatedAccount);
 
@@ -69,6 +72,28 @@ class InMemoryAccountDaoTest {
 
     }
 
+    @Test
+    void givenEmptyAccountDao_whenFind_thenReturnEmptyOptional(){
+        Optional<AccountEntity> account = accountDao.find("Not existing value");
 
+        assertEquals(Optional.empty(), account);
+        assertTrue(account.isEmpty());
+    }
 
+    @Test
+    void givenAccountDaoWithOneAccount_whenFind_thenReturnTheElement(){
+        AccountEntity account = new AccountEntity(
+                UUID.randomUUID().toString(),
+                "112233445566",
+                BigDecimal.TEN,
+                "JOD"
+        );
+
+        accountDao.save(account);
+
+        Optional<AccountEntity> retrievedAccount = accountDao.find(account.getUuid());
+
+        assertTrue(retrievedAccount.isPresent());
+        assertEquals(account, retrievedAccount.get());
+    }
 }
