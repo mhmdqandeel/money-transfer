@@ -10,15 +10,16 @@ import java.util.List;
  */
 public class InMemoryAccountDao implements AccountDao {
 
-    private List<AccountEntity> accountEntities;
+    private final List<AccountEntity> accounts;
 
     public InMemoryAccountDao(List<AccountEntity> accountEntities) {
-        this.accountEntities = accountEntities;
+        this.accounts = accountEntities;
     }
 
     @Override
     public AccountEntity save(AccountEntity accountEntity) {
-        accountEntities.add(accountEntity);
+        accounts.removeIf(account -> account.getUuid().equals(accountEntity.getUuid()));
+        accounts.add(accountEntity);
         return accountEntity;
     }
 }
