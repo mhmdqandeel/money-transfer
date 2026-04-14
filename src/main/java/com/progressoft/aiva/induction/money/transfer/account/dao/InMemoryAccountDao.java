@@ -30,4 +30,10 @@ public class InMemoryAccountDao implements AccountDao {
                 .filter(accountEntity -> accountEntity.getUuid().equals(uuid))
                 .findFirst();
     }
+
+    @Override
+    public List<AccountEntity> findAll() {
+        return accounts.stream()
+                .toList();
+    }
 }

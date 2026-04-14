@@ -22,7 +22,7 @@ class InMemoryAccountDaoTest {
     private AccountDao accountDao;
 
     @BeforeEach
-    void setupAccountDao(){
+    void setupAccountDao() {
         accountStorage = new ArrayList<>();
         accountDao = new InMemoryAccountDao(accountStorage);
     }
@@ -73,7 +73,7 @@ class InMemoryAccountDaoTest {
     }
 
     @Test
-    void givenEmptyAccountDao_whenFind_thenReturnEmptyOptional(){
+    void givenEmptyAccountDao_whenFind_thenReturnEmptyOptional() {
         Optional<AccountEntity> account = accountDao.find("Not existing value");
 
         assertEquals(Optional.empty(), account);
@@ -81,7 +81,7 @@ class InMemoryAccountDaoTest {
     }
 
     @Test
-    void givenAccountDaoWithOneAccount_whenFind_thenReturnTheElement(){
+    void givenAccountDaoWithOneAccount_whenFind_thenReturnTheElement() {
         AccountEntity account = new AccountEntity(
                 UUID.randomUUID().toString(),
                 "112233445566",
@@ -96,4 +96,28 @@ class InMemoryAccountDaoTest {
         assertTrue(retrievedAccount.isPresent());
         assertEquals(account, retrievedAccount.get());
     }
+
+    @Test
+    void givenAccountDaoWithMultipleAccounts_whenFindAll_thenReturnElements() {
+        AccountEntity account = new AccountEntity(
+                UUID.randomUUID().toString(),
+                "112233445566",
+                BigDecimal.TEN,
+                "JOD"
+        );
+        AccountEntity account2 = new AccountEntity(
+                UUID.randomUUID().toString(),
+                "112999996",
+                BigDecimal.TEN,
+                "JOD"
+        );
+
+        accountDao.save(account);
+        accountDao.save(account2);
+
+        List<AccountEntity> retrievedAccounts = accountDao.findAll();
+
+        assertEquals(List.of(account, account2), retrievedAccounts);
+    }
+
 }

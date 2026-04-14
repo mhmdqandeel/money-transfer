@@ -11,13 +11,19 @@ import java.util.Optional;
 @Getter
 public class FakeAccountDao implements AccountDao {
 
+    private final List<AccountEntity> savedAccounts;
     private int saveCounter;
-    private List<AccountEntity> savedAccounts;
 
     public FakeAccountDao() {
         saveCounter = 0;
         savedAccounts = new ArrayList<>();
     }
+
+    public FakeAccountDao(List<AccountEntity> savedAccounts) {
+        saveCounter = 0;
+        this.savedAccounts = savedAccounts;
+    }
+
 
     @Override
     public AccountEntity save(AccountEntity accountEntity) {
@@ -29,5 +35,11 @@ public class FakeAccountDao implements AccountDao {
     @Override
     public Optional<AccountEntity> find(String uuid) {
         return Optional.empty();
+    }
+
+    @Override
+    public List<AccountEntity> findAll() {
+        return savedAccounts.stream()
+                .toList();
     }
 }
