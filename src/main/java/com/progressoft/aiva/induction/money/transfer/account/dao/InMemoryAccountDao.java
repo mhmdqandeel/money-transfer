@@ -2,6 +2,7 @@ package com.progressoft.aiva.induction.money.transfer.account.dao;
 
 import com.progressoft.aiva.induction.money.transfer.account.entity.AccountEntity;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,7 +34,6 @@ public class InMemoryAccountDao implements AccountDao {
 
     @Override
     public List<AccountEntity> findAll() {
-        return accounts.stream()
-                .toList();
+        return Collections.unmodifiableList(accounts);
     }
 }
