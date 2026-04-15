@@ -10,10 +10,10 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.*;
 
 class InMemoryTransactionDaoTest {
     private List<TransactionEntity> transactionStorage;
@@ -89,5 +89,39 @@ class InMemoryTransactionDaoTest {
         assertEquals(updatedTransaction, savedTransaction);
 
     }
+
+    @Test
+    void givenEmptyTransactionDao_whenFind_thenReturnEmptyOptional() {
+        Optional<TransactionEntity> transaction = transactionDao.find("Not existing value");
+        assertEquals(Optional.empty(), transaction);
+        assertTrue(transaction.isEmpty());
+    }
+
+    @Test
+    void givenTransactionDaoWithOneTransaction_whenFind_thenReturnTheElement() {
+        TransactionEntity transaction =  new TransactionEntity(
+                UUID.randomUUID().toString(),
+                new AccountEntity(UUID.randomUUID().toString(),
+                        "112233445566",
+                        BigDecimal.TEN,
+                        "JOD",
+                        Instant.now()),
+                new BigDecimal("90"),
+                BeneficiaryType.PHONE_NUMBER,
+                "0799999990",
+                Instant.now()
+        );
+
+        transactionDao.save(transaction);
+
+        Optional<TransactionEntity> retrievedTransaction = transactionDao.find(transaction.getUuid());
+
+        assertTrue(retrievedTransaction.isPresent());
+        assertEquals(transaction, retrievedTransaction.get());
+    }
+
+
+
+
 
 }

@@ -4,6 +4,7 @@ package com.progressoft.aiva.induction.money.transfer.transaction.dao;
 import com.progressoft.aiva.induction.money.transfer.transaction.entity.TransactionEntity;
 
 import java.util.List;
+import java.util.Optional;
 
 public class InMemoryTransactionDao implements TransactionDao {
     private final List<TransactionEntity> transactions;
@@ -13,10 +14,21 @@ public class InMemoryTransactionDao implements TransactionDao {
 
     }
 
+
     @Override
     public TransactionEntity save(TransactionEntity transactionEntity) {
         transactions.removeIf(transaction -> transaction.getUuid().equals(transactionEntity.getUuid()));
         transactions.add(transactionEntity);
         return transactionEntity;
     }
+
+
+    @Override
+    public Optional<TransactionEntity> find(String uuid) {
+        return transactions.stream()
+                .filter(t->t.getUuid().equals(uuid))
+                .findFirst();
+    }
+
+
 }
