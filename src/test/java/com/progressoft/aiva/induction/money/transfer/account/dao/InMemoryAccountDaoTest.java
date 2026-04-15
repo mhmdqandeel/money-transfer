@@ -5,12 +5,15 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author By **Saif Al-Naimat**
@@ -33,7 +36,8 @@ class InMemoryAccountDaoTest {
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
-                "JOD"
+                "JOD",
+                Instant.now()
         );
 
         accountDao.save(accountEntity);
@@ -52,14 +56,16 @@ class InMemoryAccountDaoTest {
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
-                "JOD"
+                "JOD",
+                Instant.now()
         );
 
         AccountEntity updatedAccount = new AccountEntity(
                 originalAccount.getUuid(),
                 "112238445566",
                 BigDecimal.ONE,
-                "USD"
+                "USD",
+                Instant.now()
         );
 
         accountDao.save(originalAccount);
@@ -86,7 +92,8 @@ class InMemoryAccountDaoTest {
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
-                "JOD"
+                "JOD",
+                Instant.now()
         );
 
         accountDao.save(account);
@@ -103,13 +110,15 @@ class InMemoryAccountDaoTest {
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
-                "JOD"
+                "JOD",
+                Instant.now()
         );
         AccountEntity account2 = new AccountEntity(
                 UUID.randomUUID().toString(),
                 "112999996",
                 BigDecimal.TEN,
-                "JOD"
+                "JOD",
+                Instant.now()
         );
 
         accountDao.save(account);

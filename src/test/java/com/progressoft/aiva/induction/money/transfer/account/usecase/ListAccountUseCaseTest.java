@@ -2,10 +2,12 @@ package com.progressoft.aiva.induction.money.transfer.account.usecase;
 
 import com.progressoft.aiva.induction.money.transfer.account.entity.AccountEntity;
 import com.progressoft.aiva.induction.money.transfer.account.function.fakes.FakeAccountDao;
+import com.progressoft.aiva.induction.money.transfer.account.usecase.dto.AccountEntityDto;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 
 class ListAccountUseCaseTest {
@@ -13,9 +15,9 @@ class ListAccountUseCaseTest {
     @Test
     void givenDaoWithAccountList_whenList_thenReturnAccountDtoList() {
         List<AccountEntity> expectedAccounts = List.of(
-                new AccountEntity("1", "123", BigDecimal.ONE, "JOD"),
-                new AccountEntity("2", "123", BigDecimal.ONE, "JOD"),
-                new AccountEntity("3", "123", BigDecimal.ONE, "JOD")
+                new AccountEntity("1", "123", BigDecimal.ONE, "JOD", Instant.now()),
+                new AccountEntity("2", "123", BigDecimal.ONE, "JOD", Instant.now()),
+                new AccountEntity("3", "123", BigDecimal.ONE, "JOD", Instant.now())
         );
 
         List<AccountEntityDto> expectedDtos = expectedAccounts.stream()

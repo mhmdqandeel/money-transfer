@@ -12,6 +12,7 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -31,7 +32,8 @@ class CsvAccountLoaderTest {
                 .map(values -> new AccountEntity(UUID.randomUUID().toString(),
                         values[0],
                         new BigDecimal(values[1]),
-                        "JOD"))
+                        "JOD",
+                        Instant.now()))
                 .toList();
         FakeAccountDao accountDao = new FakeAccountDao();
         AccountLoader accountLoader = new CsvAccountLoader(accountsFile, accountDao);

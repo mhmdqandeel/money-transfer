@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -26,7 +28,8 @@ public class CsvAccountLoader implements AccountLoader {
                     .map(values -> new AccountEntity(UUID.randomUUID().toString(),
                             values[0],
                             new BigDecimal(values[1]),
-                            "JOD"))
+                            "JOD",
+                            Instant.now()))
                     .forEach(accountDao::save);
 
         } catch (IOException e) {
