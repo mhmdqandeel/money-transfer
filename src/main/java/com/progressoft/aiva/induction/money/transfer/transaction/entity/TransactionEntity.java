@@ -1,6 +1,7 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.entity;
 
 import com.progressoft.aiva.induction.money.transfer.account.entity.AccountEntity;
+import com.progressoft.aiva.induction.money.transfer.transaction.entity.embedded.BeneficiaryType;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -11,11 +12,11 @@ import java.time.Instant;
  * @at **12:42, Wednesday, 4/15/26**
  */
 @Data
-public class Transaction {
+public class TransactionEntity {
     private final String uuid;
     private final AccountEntity debitAccount;
     private final BigDecimal amount;
-    private final String beneficiaryType;
+    private final BeneficiaryType beneficiaryType;
     private final String beneficiaryValue;
     private final Instant createdAt;
 }
