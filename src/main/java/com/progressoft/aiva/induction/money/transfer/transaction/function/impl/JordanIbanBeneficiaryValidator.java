@@ -1,6 +1,6 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
-import com.progressoft.aiva.induction.money.transfer.shared.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 import org.iban4j.CountryCode;
 import org.iban4j.Iban;
