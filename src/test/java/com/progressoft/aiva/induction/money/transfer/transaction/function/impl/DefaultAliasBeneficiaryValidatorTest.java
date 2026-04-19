@@ -84,4 +84,12 @@ class DefaultAliasBeneficiaryValidatorTest {
         BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(alias));
         assertEquals("Alias must start with letter", exception.getMessage());
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"AA*AA", "B@BBB", "A+12345"})
+    void givenAliasNotAlphanumeric_whenValidate_thenThrowException(String alias) {
+        BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(5, 20);
+        BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(alias));
+        assertEquals("Alias must only contain letters and numbers", exception.getMessage());
+    }
 }

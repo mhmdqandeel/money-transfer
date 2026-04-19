@@ -1,7 +1,6 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
-import com.progressoft.aiva.induction.money.transfer.shared.exception.NotAcceptableException;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 
 public class DefaultAliasBeneficiaryValidator implements BeneficiaryValidator {
@@ -26,13 +25,25 @@ public class DefaultAliasBeneficiaryValidator implements BeneficiaryValidator {
             throw new BadRequestException(String.format("Alias length should be between %s and %s", minLength, maxLength));
         }
 
-        if(!input.equals(input.toUpperCase())) {
+        if (!input.equals(input.toUpperCase())) {
             throw new BadRequestException("Alias must be in upper case");
         }
 
-        if(!Character.isLetter(input.charAt(0))) {
+        if (!Character.isLetter(input.charAt(0))) {
             throw new BadRequestException("Alias must start with letter");
         }
 
+        if (!isAlphanumeric(input)) {
+            throw new BadRequestException("Alias must only contain letters and numbers");
+        }
+    }
+
+    private boolean isAlphanumeric(String alias) {
+        for (char c : alias.toCharArray()) {
+            if (!Character.isLetterOrDigit(c)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
