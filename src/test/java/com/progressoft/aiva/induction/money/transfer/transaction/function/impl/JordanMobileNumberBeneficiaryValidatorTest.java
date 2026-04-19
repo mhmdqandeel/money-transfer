@@ -1,6 +1,7 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -32,7 +33,7 @@ class JordanMobileNumberBeneficiaryValidatorTest {
             "009627785452222222"})
     void givenInvalidJordanianMobileNumber_whenValidate_thenThrowException(String value) {
         BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(value));
-        assertEquals("Invalid Jordanian number", exception.getMessage());
+        assertEquals(TransactionErrors.NOT_JORDANIAN_MOBILE_NUMBER, exception.getError());
     }
 
     @ParameterizedTest

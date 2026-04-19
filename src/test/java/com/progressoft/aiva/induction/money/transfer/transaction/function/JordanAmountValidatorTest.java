@@ -1,6 +1,7 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.impl.JordanAmountValidator;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -25,7 +26,7 @@ class JordanAmountValidatorTest {
 
         BadRequestException ex = assertThrows(BadRequestException.class, () -> validator.validate(invalidAmount));
 
-        assertEquals("Invalid amount value", ex.getMessage());
+        assertEquals(TransactionErrors.INVALID_AMOUNT, ex.getError());
     }
 
     @ParameterizedTest

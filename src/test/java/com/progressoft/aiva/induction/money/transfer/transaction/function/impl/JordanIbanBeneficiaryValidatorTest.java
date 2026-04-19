@@ -1,6 +1,7 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -25,7 +26,7 @@ class JordanIbanBeneficiaryValidatorTest {
         String invalidIBan = "invalidIban";
 
         BadRequestException ex = assertThrows(BadRequestException.class, () -> validator.validate(invalidIBan));
-        assertEquals("Invalid IBAN", ex.getMessage());
+        assertEquals(TransactionErrors.INVALID_IBAN, ex.getError());
     }
 
 
@@ -34,7 +35,7 @@ class JordanIbanBeneficiaryValidatorTest {
         String nonJoValidIBan = "AE460090000000123456789";
 
         BadRequestException ex = assertThrows(BadRequestException.class, () -> validator.validate(nonJoValidIBan));
-        assertEquals("Not a Jordanian IBAN", ex.getMessage());
+        assertEquals(TransactionErrors.NOT_JORDANIAN_IBAN, ex.getError());
     }
 
     @Test

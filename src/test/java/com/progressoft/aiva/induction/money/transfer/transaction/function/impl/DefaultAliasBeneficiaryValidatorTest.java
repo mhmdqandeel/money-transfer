@@ -1,6 +1,9 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.shared.exception.InvalidConfigurationException;
+import com.progressoft.aiva.induction.money.transfer.shared.exception.data.DefaultErrorMessage;
+import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -9,16 +12,23 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DefaultAliasBeneficiaryValidatorTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"AAA", "D123", "W4WW"})
     void givenInvalidLengthAlias_whenValidate_thenThrowException(String alias) {
-        BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(5, 20);
+        int minLength = 5;
+        int maxLength = 20;
+        BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(minLength, maxLength);
         BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(alias));
-        assertEquals("Alias length should be between 5 and 20", exception.getMessage());
+        DefaultErrorMessage expected = DefaultErrorMessage.of(
+                TransactionErrors.FORMAT_ALIAS_LENGTH_INVALID.getCode(),
+                String.format(TransactionErrors.FORMAT_ALIAS_LENGTH_INVALID.getMessage(), minLength, maxLength));
+        assertEquals(expected, exception.getError());
     }
 
     @ParameterizedTest
@@ -26,7 +36,11 @@ class DefaultAliasBeneficiaryValidatorTest {
     void givenInvalidLengthAliasWithDynamicRange_whenValidate_thenThrowExceptionWithDynamicMessage(String alias, int minLength, int maxLength) {
         BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(minLength, maxLength);
         BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(alias));
-        assertEquals(String.format("Alias length should be between %s and %s", minLength, maxLength), exception.getMessage());
+        DefaultErrorMessage expected = DefaultErrorMessage.of(
+                TransactionErrors.FORMAT_ALIAS_LENGTH_INVALID.getCode(),
+                String.format(TransactionErrors.FORMAT_ALIAS_LENGTH_INVALID.getMessage(), minLength, maxLength));
+
+        assertEquals(expected, exception.getError());
     }
 
     private static Stream<Arguments> provideAliasWithDynamicRange() {
@@ -41,8 +55,8 @@ class DefaultAliasBeneficiaryValidatorTest {
     @MethodSource("provideInvalidDynamicRanges")
     void givenInvalidDynamicRange_whenCreate_thenThrowException(int minLength, int maxLength) {
 
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> new DefaultAliasBeneficiaryValidator(minLength, maxLength));
-        assertEquals("Max length must be grater then min length", exception.getMessage());
+        InvalidConfigurationException exception = assertThrows(InvalidConfigurationException.class, () -> new DefaultAliasBeneficiaryValidator(minLength, maxLength));
+        assertEquals(DefaultErrorMessage.of("", "Max length must be grater then min length"), exception.getError());
     }
 
     private static Stream<Arguments> provideInvalidDynamicRanges() {
@@ -55,8 +69,8 @@ class DefaultAliasBeneficiaryValidatorTest {
     @ParameterizedTest
     @MethodSource("provideNonPositiveRangesValues")
     void givenNonPositiveRangeValues_whenCreate_thenThrowException(int minLength, int maxLength) {
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> new DefaultAliasBeneficiaryValidator(minLength, maxLength));
-        assertEquals("Max length and min length must be grater than zero", exception.getMessage());
+        InvalidConfigurationException exception = assertThrows(InvalidConfigurationException.class, () -> new DefaultAliasBeneficiaryValidator(minLength, maxLength));
+        assertEquals(DefaultErrorMessage.of("", "Max length and min length must be grater than zero"), exception.getError());
     }
 
     private static Stream<Arguments> provideNonPositiveRangesValues() {
@@ -73,7 +87,7 @@ class DefaultAliasBeneficiaryValidatorTest {
     void givenLowerCaseAlias_whenValidate_thenThrowException(String alias) {
         BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(5, 20);
         BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(alias));
-        assertEquals("Alias must be in upper case", exception.getMessage());
+        assertEquals(TransactionErrors.ALIAS_MUST_BE_UPPER_CASE, exception.getError());
     }
 
     @ParameterizedTest
@@ -81,7 +95,7 @@ class DefaultAliasBeneficiaryValidatorTest {
     void givenAliasStartingWithNumber_whenValidate_thenThrowException(String alias) {
         BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(5, 20);
         BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(alias));
-        assertEquals("Alias must start with letter", exception.getMessage());
+        assertEquals(TransactionErrors.ALIAS_MUST_START_WITH_LETTER, exception.getError());
     }
 
     @ParameterizedTest
@@ -89,12 +103,12 @@ class DefaultAliasBeneficiaryValidatorTest {
     void givenAliasNotAlphanumeric_whenValidate_thenThrowException(String alias) {
         BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(5, 20);
         BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(alias));
-        assertEquals("Alias must only contain letters and numbers", exception.getMessage());
+        assertEquals(TransactionErrors.ALIAS_MUST_BE_ALPHANUMERIC, exception.getError());
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"ABCD123", "AB589", "ABCD1235MA"})
-    void givenValidAlias_whenValidate_thenDoseNotThrow(String value){
+    void givenValidAlias_whenValidate_thenDoseNotThrow(String value) {
         BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(5, 20);
         assertDoesNotThrow(() -> validator.validate(value));
     }

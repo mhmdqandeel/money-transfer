@@ -1,6 +1,7 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 import org.iban4j.CountryCode;
 import org.iban4j.Iban;
@@ -18,12 +19,12 @@ public class JordanIbanBeneficiaryValidator implements BeneficiaryValidator {
         boolean isValid = IBAN_VALIDATOR.isValid(input);
 
         if (!isValid) {
-            throw new BadRequestException("Invalid IBAN");
+            throw new BadRequestException(TransactionErrors.INVALID_IBAN);
         }
 
         Iban iban = Iban.valueOf(input);
         if (!iban.getCountryCode().equals(CountryCode.JO)) {
-            throw new BadRequestException("Not a Jordanian IBAN");
+            throw new BadRequestException(TransactionErrors.NOT_JORDANIAN_IBAN);
         }
     }
 }

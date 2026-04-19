@@ -1,6 +1,9 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.shared.exception.data.DefaultErrorMessage;
+import com.progressoft.aiva.induction.money.transfer.shared.exception.InvalidConfigurationException;
+import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 
 public class DefaultAliasBeneficiaryValidator implements BeneficiaryValidator {
@@ -10,10 +13,10 @@ public class DefaultAliasBeneficiaryValidator implements BeneficiaryValidator {
 
     public DefaultAliasBeneficiaryValidator(int minLength, int maxLength) {
         if (minLength > maxLength) {
-            throw new IllegalStateException("Max length must be grater then min length");
+            throw new InvalidConfigurationException(DefaultErrorMessage.of("", "Max length must be grater then min length"));
         }
         if (minLength <= 0) {
-            throw new IllegalStateException("Max length and min length must be grater than zero");
+            throw new InvalidConfigurationException(DefaultErrorMessage.of("", "Max length and min length must be grater than zero"));
         }
         this.minLength = minLength;
         this.maxLength = maxLength;
@@ -22,19 +25,19 @@ public class DefaultAliasBeneficiaryValidator implements BeneficiaryValidator {
     @Override
     public void validate(String input) {
         if (input.length() < minLength || input.length() > maxLength) {
-            throw new BadRequestException(String.format("Alias length should be between %s and %s", minLength, maxLength));
+            throw new BadRequestException(TransactionErrors.FORMAT_ALIAS_LENGTH_INVALID, minLength, maxLength);
         }
 
         if (!input.equals(input.toUpperCase())) {
-            throw new BadRequestException("Alias must be in upper case");
+            throw new BadRequestException(TransactionErrors.ALIAS_MUST_BE_UPPER_CASE);
         }
 
         if (!Character.isLetter(input.charAt(0))) {
-            throw new BadRequestException("Alias must start with letter");
+            throw new BadRequestException(TransactionErrors.ALIAS_MUST_START_WITH_LETTER);
         }
 
         if (!isAlphanumeric(input)) {
-            throw new BadRequestException("Alias must only contain letters and numbers");
+            throw new BadRequestException(TransactionErrors.ALIAS_MUST_BE_ALPHANUMERIC);
         }
     }
 

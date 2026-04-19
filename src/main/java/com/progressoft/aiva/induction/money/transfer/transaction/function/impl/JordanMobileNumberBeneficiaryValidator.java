@@ -1,6 +1,7 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 
 public class JordanMobileNumberBeneficiaryValidator implements BeneficiaryValidator {
@@ -9,8 +10,8 @@ public class JordanMobileNumberBeneficiaryValidator implements BeneficiaryValida
 
     @Override
     public void validate(String input) {
-        if (!input.matches(MOBILE_REGEX)){
-            throw new BadRequestException("Invalid Jordanian number");
+        if (!input.matches(MOBILE_REGEX)) {
+            throw new BadRequestException(TransactionErrors.NOT_JORDANIAN_MOBILE_NUMBER);
         }
     }
 }

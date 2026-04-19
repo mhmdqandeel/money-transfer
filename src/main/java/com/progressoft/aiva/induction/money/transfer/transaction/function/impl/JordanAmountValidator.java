@@ -1,9 +1,12 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
+import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.AmountValidator;
 
 import java.math.BigDecimal;
+
+import static com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors.INVALID_AMOUNT;
 
 /**
  * @author rashedalmaaitah
@@ -19,7 +22,7 @@ public class JordanAmountValidator implements AmountValidator {
     public void validate(BigDecimal amount) {
         if (amount.compareTo(MIN_AMOUNT) < 0
                 || amount.compareTo(MAX_AMOUNT) > 0) {
-            throw new BadRequestException("Invalid amount value");
+            throw new BadRequestException(TransactionErrors.INVALID_AMOUNT);
         }
     }
 }
