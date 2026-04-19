@@ -9,8 +9,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 class DefaultAliasBeneficiaryValidatorTest {
 
@@ -91,5 +90,12 @@ class DefaultAliasBeneficiaryValidatorTest {
         BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(5, 20);
         BadRequestException exception = assertThrows(BadRequestException.class, () -> validator.validate(alias));
         assertEquals("Alias must only contain letters and numbers", exception.getMessage());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"ABCD123", "AB589", "ABCD1235MA"})
+    void givenValidAlias_whenValidate_thenDoseNotThrow(String value){
+        BeneficiaryValidator validator = new DefaultAliasBeneficiaryValidator(5, 20);
+        assertDoesNotThrow(() -> validator.validate(value));
     }
 }
