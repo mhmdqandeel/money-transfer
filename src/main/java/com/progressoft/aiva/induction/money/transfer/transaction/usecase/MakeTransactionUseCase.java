@@ -1,6 +1,9 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.usecase;
 
+import com.progressoft.aiva.induction.money.transfer.account.entity.AccountEntity;
+import com.progressoft.aiva.induction.money.transfer.account.factory.AccountUseCaseDomainFactory;
 import com.progressoft.aiva.induction.money.transfer.shared.exception.ServerInternalError;
+import com.progressoft.aiva.induction.money.transfer.shared.usecase.FunctionalUseCase;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.AmountValidator;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 import com.progressoft.aiva.induction.money.transfer.transaction.usecase.dto.MakeTransactionRequest;
@@ -13,7 +16,7 @@ import java.util.List;
  * @since 4/16/26
  */
 @AllArgsConstructor
-public class MakeTransactionUseCase {
+public class MakeTransactionUseCase implements FunctionalUseCase<MakeTransactionRequest, String> {
     /*
         - Validate Input ( Debt AccountNo, Amount, Beneficiary )
             - Amount should be within range [1.0, 5000.0]
@@ -29,8 +32,10 @@ public class MakeTransactionUseCase {
 
     private final AmountValidator amountValidator;
     private final List<BeneficiaryValidator> beneficiaryValidators;
+    private final AccountUseCaseDomainFactory accountUseCaseDomainFactory;
 
-    public void makeTransaction(MakeTransactionRequest request) {
+    @Override
+    public String execute(MakeTransactionRequest request) {
         amountValidator.validate(request.amount());
         beneficiaryValidators.stream()
                 .filter(validator -> validator.type().equals(request.beneficiaryType()))
@@ -38,8 +43,10 @@ public class MakeTransactionUseCase {
                 .orElseThrow(() -> new ServerInternalError("Undefined Beneficiary Type: " + request.beneficiaryType()))
                 .validate(request.beneficiaryValue());
 
+        AccountEntity account = accountUseCaseDomainFactory.findAccountByAccountNumberUseCase()
+                .execute(request.debitAccountNo());
 
-
+        return null;
     }
 
 

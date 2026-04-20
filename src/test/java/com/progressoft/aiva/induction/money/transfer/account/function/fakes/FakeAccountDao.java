@@ -13,6 +13,9 @@ public class FakeAccountDao implements AccountDao {
 
     private final List<AccountEntity> savedAccounts;
     private int saveCounter;
+    private int findByAccountNumberCounter;
+    private String findByAccountNumberArg;
+
 
     public FakeAccountDao() {
         saveCounter = 0;
@@ -39,8 +42,9 @@ public class FakeAccountDao implements AccountDao {
 
     @Override
     public Optional<AccountEntity> findByAccountNumber(String accountNumber) {
+        findByAccountNumberCounter++;
+        findByAccountNumberArg = accountNumber;
         return savedAccounts.stream()
-                .filter(account -> account.getAccountNumber().equals(accountNumber))
                 .findFirst();
     }
 

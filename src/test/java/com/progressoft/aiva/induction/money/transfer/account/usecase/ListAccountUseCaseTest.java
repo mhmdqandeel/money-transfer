@@ -2,7 +2,8 @@ package com.progressoft.aiva.induction.money.transfer.account.usecase;
 
 import com.progressoft.aiva.induction.money.transfer.account.entity.AccountEntity;
 import com.progressoft.aiva.induction.money.transfer.account.function.fakes.FakeAccountDao;
-import com.progressoft.aiva.induction.money.transfer.account.usecase.dto.AccountEntityDto;
+import com.progressoft.aiva.induction.money.transfer.account.factory.dto.AccountEntityDto;
+import com.progressoft.aiva.induction.money.transfer.account.usecase.main.ListAccountUseCase;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +28,7 @@ class ListAccountUseCaseTest {
         FakeAccountDao accountDao = new FakeAccountDao(expectedAccounts);
         ListAccountUseCase listAccountUseCase = new ListAccountUseCase(accountDao);
 
-        List<AccountEntityDto> accountsDtos = listAccountUseCase.listAccounts();
+        List<AccountEntityDto> accountsDtos = listAccountUseCase.execute();
         Assertions.assertEquals(expectedDtos, accountsDtos);
 
     }

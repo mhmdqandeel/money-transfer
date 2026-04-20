@@ -1,4 +1,4 @@
-package com.progressoft.aiva.induction.money.transfer.account.usecase.dto;
+package com.progressoft.aiva.induction.money.transfer.account.factory.dto;
 
 import java.math.BigDecimal;
 
