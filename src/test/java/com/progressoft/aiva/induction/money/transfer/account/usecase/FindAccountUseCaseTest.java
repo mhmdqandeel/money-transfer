@@ -4,7 +4,6 @@ import com.progressoft.aiva.induction.money.transfer.account.dao.AccountDao;
 import com.progressoft.aiva.induction.money.transfer.account.entity.AccountEntity;
 import com.progressoft.aiva.induction.money.transfer.account.errors.AccountErrors;
 import com.progressoft.aiva.induction.money.transfer.account.function.fakes.FakeAccountDao;
-import com.progressoft.aiva.induction.money.transfer.account.usecase.dto.AccountEntityDto;
 import com.progressoft.aiva.induction.money.transfer.shared.exception.NotAcceptableException;
 import org.junit.jupiter.api.Test;
 
@@ -43,17 +42,8 @@ class FindAccountUseCaseTest {
         AccountDao dao = new FakeAccountDao(accounts);
         FindAccountUseCase findAccountUseCase = new FindAccountUseCase(dao);
 
-        AccountEntityDto accountRetrieved = assertDoesNotThrow(() -> findAccountUseCase.findAccountByAccountNumber("112233445566"));
-
-
-        AccountEntityDto expected = new AccountEntityDto(
-                account.getAccountNumber(),
-                account.getBalance(),
-                account.getCurrency()
-        );
-
-
-        assertEquals(expected, accountRetrieved);
+        AccountEntity accountRetrieved = assertDoesNotThrow(() -> findAccountUseCase.findAccountByAccountNumber("112233445566"));
+        assertEquals(account, accountRetrieved);
 
     }
 
