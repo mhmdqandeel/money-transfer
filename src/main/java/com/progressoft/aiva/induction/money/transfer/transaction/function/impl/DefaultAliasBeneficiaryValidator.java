@@ -3,6 +3,7 @@ package com.progressoft.aiva.induction.money.transfer.transaction.function.impl;
 import com.progressoft.aiva.induction.money.transfer.shared.exception.BadRequestException;
 import com.progressoft.aiva.induction.money.transfer.shared.exception.data.DefaultErrorMessage;
 import com.progressoft.aiva.induction.money.transfer.shared.exception.InvalidConfigurationException;
+import com.progressoft.aiva.induction.money.transfer.transaction.entity.embedded.BeneficiaryType;
 import com.progressoft.aiva.induction.money.transfer.transaction.errors.TransactionErrors;
 import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 
@@ -20,6 +21,11 @@ public class DefaultAliasBeneficiaryValidator implements BeneficiaryValidator {
         }
         this.minLength = minLength;
         this.maxLength = maxLength;
+    }
+
+    @Override
+    public BeneficiaryType type() {
+        return BeneficiaryType.ALIAS;
     }
 
     @Override

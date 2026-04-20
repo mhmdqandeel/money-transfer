@@ -36,7 +36,7 @@ class InMemoryTransactionDaoTest {
                         "JOD",
                         Instant.now()),
                 new BigDecimal("100"),
-                BeneficiaryType.PHONE_NUMBER,
+                BeneficiaryType.MOBILE_NUMBER,
                 "0799999999",
                 Instant.now()
 
@@ -62,7 +62,7 @@ class InMemoryTransactionDaoTest {
                         "JOD",
                         Instant.now()),
                 new BigDecimal("100"),
-                BeneficiaryType.PHONE_NUMBER,
+                BeneficiaryType.MOBILE_NUMBER,
                 "0799999999",
                 Instant.now()
 
@@ -75,7 +75,7 @@ class InMemoryTransactionDaoTest {
                         "JOD",
                         Instant.now()),
                 new BigDecimal("90"),
-                BeneficiaryType.PHONE_NUMBER,
+                BeneficiaryType.MOBILE_NUMBER,
                 "0799999990",
                 Instant.now()
 
@@ -107,7 +107,7 @@ class InMemoryTransactionDaoTest {
                         "JOD",
                         Instant.now()),
                 new BigDecimal("90"),
-                BeneficiaryType.PHONE_NUMBER,
+                BeneficiaryType.MOBILE_NUMBER,
                 "0799999990",
                 Instant.now()
         );

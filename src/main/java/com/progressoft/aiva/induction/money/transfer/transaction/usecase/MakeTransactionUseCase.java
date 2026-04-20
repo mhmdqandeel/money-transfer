@@ -1,11 +1,18 @@
 package com.progressoft.aiva.induction.money.transfer.transaction.usecase;
 
+import com.progressoft.aiva.induction.money.transfer.shared.exception.ServerInternalError;
+import com.progressoft.aiva.induction.money.transfer.transaction.function.AmountValidator;
+import com.progressoft.aiva.induction.money.transfer.transaction.function.BeneficiaryValidator;
 import com.progressoft.aiva.induction.money.transfer.transaction.usecase.dto.MakeTransactionRequest;
+import lombok.AllArgsConstructor;
+
+import java.util.List;
 
 /**
  * @author rashedalmaaitah
  * @since 4/16/26
  */
+@AllArgsConstructor
 public class MakeTransactionUseCase {
     /*
         - Validate Input ( Debt AccountNo, Amount, Beneficiary )
@@ -20,13 +27,19 @@ public class MakeTransactionUseCase {
        - Create and Save the Transaction
      */
 
+    private final AmountValidator amountValidator;
+    private final List<BeneficiaryValidator> beneficiaryValidators;
+
     public void makeTransaction(MakeTransactionRequest request) {
-        // validate(request);
+        amountValidator.validate(request.amount());
+        beneficiaryValidators.stream()
+                .filter(validator -> validator.type().equals(request.beneficiaryType()))
+                .findFirst()
+                .orElseThrow(() -> new ServerInternalError("Undefined Beneficiary Type: " + request.beneficiaryType()))
+                .validate(request.beneficiaryValue());
 
-        // fetchAccount(accountNo)
-        // deduct(Account, amount)
 
-        // Create & Save Transaction
+
     }
 
 
