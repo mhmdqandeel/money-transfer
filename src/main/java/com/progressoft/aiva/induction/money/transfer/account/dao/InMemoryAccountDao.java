@@ -26,9 +26,16 @@ public class InMemoryAccountDao implements AccountDao {
     }
 
     @Override
-    public Optional<AccountEntity> find(String uuid) {
+    public Optional<AccountEntity> findByUuid(String uuid) {
         return accounts.stream()
                 .filter(accountEntity -> accountEntity.getUuid().equals(uuid))
+                .findFirst();
+    }
+
+    @Override
+    public Optional<AccountEntity> findByAccountNumber(String accountNumber) {
+        return accounts.stream()
+                .filter(account -> account.getAccountNumber().equals(accountNumber))
                 .findFirst();
     }
 

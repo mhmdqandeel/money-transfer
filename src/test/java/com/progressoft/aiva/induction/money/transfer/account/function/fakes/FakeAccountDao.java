@@ -33,9 +33,17 @@ public class FakeAccountDao implements AccountDao {
     }
 
     @Override
-    public Optional<AccountEntity> find(String uuid) {
+    public Optional<AccountEntity> findByUuid(String uuid) {
         return Optional.empty();
     }
+
+    @Override
+    public Optional<AccountEntity> findByAccountNumber(String accountNumber) {
+        return savedAccounts.stream()
+                .filter(account -> account.getAccountNumber().equals(accountNumber))
+                .findFirst();
+    }
+
 
     @Override
     public List<AccountEntity> findAll() {

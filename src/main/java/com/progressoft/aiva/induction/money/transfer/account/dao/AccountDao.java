@@ -13,7 +13,9 @@ public interface AccountDao {
 
     AccountEntity save(AccountEntity accountEntity);
 
-    Optional<AccountEntity> find(String uuid);
+    Optional<AccountEntity> findByUuid(String uuid);
+
+    Optional<AccountEntity> findByAccountNumber(String accountNumber);
 
     List<AccountEntity> findAll();
 

@@ -11,9 +11,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author By **Saif Al-Naimat**
@@ -79,15 +77,15 @@ class InMemoryAccountDaoTest {
     }
 
     @Test
-    void givenEmptyAccountDao_whenFind_thenReturnEmptyOptional() {
-        Optional<AccountEntity> account = accountDao.find("Not existing value");
+    void givenEmptyAccountDao_whenFind_ByUuid_thenReturnEmptyOptional() {
+        Optional<AccountEntity> account = accountDao.findByUuid("Not existing value");
 
         assertEquals(Optional.empty(), account);
         assertTrue(account.isEmpty());
     }
 
     @Test
-    void givenAccountDaoWithOneAccount_whenFind_thenReturnTheElement() {
+    void givenAccountDaoWithOneAccount_whenFind_ByUuid_thenReturnTheElement() {
         AccountEntity account = new AccountEntity(
                 UUID.randomUUID().toString(),
                 "112233445566",
@@ -98,14 +96,14 @@ class InMemoryAccountDaoTest {
 
         accountDao.save(account);
 
-        Optional<AccountEntity> retrievedAccount = accountDao.find(account.getUuid());
+        Optional<AccountEntity> retrievedAccount = accountDao.findByUuid(account.getUuid());
 
         assertTrue(retrievedAccount.isPresent());
         assertEquals(account, retrievedAccount.get());
     }
 
     @Test
-    void givenAccountDaoWithMultipleAccounts_whenFindAll_thenReturnElements() {
+    void givenAccountDaoWithMultipleAccounts_whenFindByUuidAll_thenReturnElements() {
         AccountEntity account = new AccountEntity(
                 UUID.randomUUID().toString(),
                 "112233445566",
@@ -127,6 +125,30 @@ class InMemoryAccountDaoTest {
         List<AccountEntity> retrievedAccounts = accountDao.findAll();
 
         assertEquals(List.of(account, account2), retrievedAccounts);
+    }
+
+    @Test
+    void givenNonExistingAccount_whenFindByAccountNumber_thenReturnEmptyOptional() {
+        Optional<AccountEntity> accountEntity = accountDao.findByAccountNumber("123");
+        assertTrue(accountEntity.isEmpty());
+    }
+
+    @Test
+    void givenExistingAccount_whenFindByAccountNumber_thenReturnAccountEntity() {
+        AccountEntity account = new AccountEntity(
+                UUID.randomUUID().toString(),
+                "112233445566",
+                BigDecimal.TEN,
+                "JOD",
+                Instant.now()
+        );
+
+        accountDao.save(account);
+        Optional<AccountEntity> accountEntity = accountDao.findByAccountNumber("112233445566");
+
+        assertTrue(accountEntity.isPresent());
+        assertEquals(account, accountEntity.get());
+
     }
 
 }
