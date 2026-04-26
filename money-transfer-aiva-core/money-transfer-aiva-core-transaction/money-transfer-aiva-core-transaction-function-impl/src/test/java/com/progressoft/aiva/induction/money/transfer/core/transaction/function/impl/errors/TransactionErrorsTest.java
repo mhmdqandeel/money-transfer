@@ -13,7 +13,7 @@ class TransactionErrorsTest {
     void givenFormatAliasLengthInvalid_whenRetrieved_thenHasCorrectCodeAndMessage() {
         TransactionErrors error = TransactionErrors.FORMAT_ALIAS_LENGTH_INVALID;
 
-        assertEquals("MT-TRNS-1000", error.getCode());
+        assertEquals("MT-TRNS-FUNC-1000", error.getCode());
         assertEquals("Alias length should be between %s and %s", error.getMessage());
     }
 
@@ -21,7 +21,7 @@ class TransactionErrorsTest {
     void givenAliasMustBeUpperCase_whenRetrieved_thenHasCorrectCodeAndMessage() {
         TransactionErrors error = TransactionErrors.ALIAS_MUST_BE_UPPER_CASE;
 
-        assertEquals("MT-TRNS-2000", error.getCode());
+        assertEquals("MT-TRNS-FUNC-2000", error.getCode());
         assertEquals("Alias must be in upper case", error.getMessage());
     }
 
@@ -29,7 +29,7 @@ class TransactionErrorsTest {
     void givenAliasMustStartWithLetter_whenRetrieved_thenHasCorrectCodeAndMessage() {
         TransactionErrors error = TransactionErrors.ALIAS_MUST_START_WITH_LETTER;
 
-        assertEquals("MT-TRNS-3000", error.getCode());
+        assertEquals("MT-TRNS-FUNC-3000", error.getCode());
         assertEquals("Alias must start with letter", error.getMessage());
     }
 
@@ -37,7 +37,7 @@ class TransactionErrorsTest {
     void givenAliasMustBeAlphanumeric_whenRetrieved_thenHasCorrectCodeAndMessage() {
         TransactionErrors error = TransactionErrors.ALIAS_MUST_BE_ALPHANUMERIC;
 
-        assertEquals("MT-TRNS-4000", error.getCode());
+        assertEquals("MT-TRNS-FUNC-4000", error.getCode());
         assertEquals("Alias must only contain letters and numbers", error.getMessage());
     }
 
@@ -45,7 +45,7 @@ class TransactionErrorsTest {
     void givenInvalidIban_whenRetrieved_thenHasCorrectCodeAndMessage() {
         TransactionErrors error = TransactionErrors.INVALID_IBAN;
 
-        assertEquals("MT-TRNS-5000", error.getCode());
+        assertEquals("MT-TRNS-FUNC-5000", error.getCode());
         assertEquals("Invalid IBAN", error.getMessage());
     }
 
@@ -53,7 +53,7 @@ class TransactionErrorsTest {
     void givenNotJordanianIban_whenRetrieved_thenHasCorrectCodeAndMessage() {
         TransactionErrors error = TransactionErrors.NOT_JORDANIAN_IBAN;
 
-        assertEquals("MT-TRNS-6000", error.getCode());
+        assertEquals("MT-TRNS-FUNC-6000", error.getCode());
         assertEquals("Not a Jordanian IBAN", error.getMessage());
     }
 
@@ -61,7 +61,7 @@ class TransactionErrorsTest {
     void givenNotJordanianMobileNumber_whenRetrieved_thenHasCorrectCodeAndMessage() {
         TransactionErrors error = TransactionErrors.NOT_JORDANIAN_MOBILE_NUMBER;
 
-        assertEquals("MT-TRNS-7000", error.getCode());
+        assertEquals("MT-TRNS-FUNC-7000", error.getCode());
         assertEquals("Invalid Jordanian number", error.getMessage());
     }
 
@@ -69,7 +69,7 @@ class TransactionErrorsTest {
     void givenInvalidAmount_whenRetrieved_thenHasCorrectCodeAndMessage() {
         TransactionErrors error = TransactionErrors.INVALID_AMOUNT;
 
-        assertEquals("MT-TRNS-8000", error.getCode());
+        assertEquals("MT-TRNS-FUNC-8000", error.getCode());
         assertEquals("Invalid amount value", error.getMessage());
     }
 

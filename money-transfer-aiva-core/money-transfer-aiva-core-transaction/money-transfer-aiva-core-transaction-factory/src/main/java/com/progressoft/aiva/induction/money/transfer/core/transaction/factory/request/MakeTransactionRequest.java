@@ -1,4 +1,4 @@
-package com.progressoft.aiva.induction.money.transfer.core.transaction.factory.dto;
+package com.progressoft.aiva.induction.money.transfer.core.transaction.factory.request;
 
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.embedded.BeneficiaryType;
 

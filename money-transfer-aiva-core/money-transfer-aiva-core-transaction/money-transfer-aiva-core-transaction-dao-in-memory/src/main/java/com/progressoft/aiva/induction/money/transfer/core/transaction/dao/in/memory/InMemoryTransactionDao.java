@@ -1,9 +1,12 @@
 package com.progressoft.aiva.induction.money.transfer.core.transaction.dao.in.memory;
 
 
+import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Page;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionDao;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
 
+import java.time.Instant;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,5 +29,23 @@ public class InMemoryTransactionDao implements TransactionDao {
         return transactions.stream()
                 .filter(t -> t.getUuid().equals(uuid))
                 .findFirst();
+    }
+
+    @Override
+    public Page<TransactionEntity> findAll(int page, int size, Instant createdFrom, Instant createdTo) {
+        List<TransactionEntity> content = transactions.stream()
+                .sorted(Comparator.comparing(TransactionEntity::getCreatedAt))
+                .filter(transactionEntity -> transactionEntity.getCreatedAt().isAfter(createdFrom)
+                        && transactionEntity.getCreatedAt().isBefore(createdTo))
+                .skip((long) page * size)
+                .limit(size)
+                .toList();
+        return new Page<>(content,
+                new Page.PageData(
+                        page,
+                        size,
+                        transactions.size(),
+                        Math.ceilDivExact(transactions.size(), size)
+                ));
     }
 }

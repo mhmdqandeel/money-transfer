@@ -2,6 +2,7 @@ package com.progressoft.aiva.induction.money.transfer.core.account.factory.domai
 
 
 import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
+import com.progressoft.aiva.induction.money.transfer.core.account.factory.domain.request.DeductAmountRequest;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.FunctionalUseCase;
 
 /**
@@ -10,4 +11,5 @@ import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.Functio
  */
 public interface AccountUseCaseDomainFactory {
     FunctionalUseCase<String, AccountEntity> findAccountByAccountNumberUseCase();
+    FunctionalUseCase<DeductAmountRequest, AccountEntity> deductAmountUseCase();
 }
