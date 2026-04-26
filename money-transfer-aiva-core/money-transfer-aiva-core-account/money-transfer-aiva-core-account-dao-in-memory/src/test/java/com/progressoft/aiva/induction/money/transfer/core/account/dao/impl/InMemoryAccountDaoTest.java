@@ -1,6 +1,7 @@
 package com.progressoft.aiva.induction.money.transfer.core.account.dao.impl;
 
 import com.progressoft.aiva.induction.money.transfer.core.account.dao.AccountDao;
+import com.progressoft.aiva.induction.money.transfer.core.account.dao.in.memory.InMemoryAccountDao;
 import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
