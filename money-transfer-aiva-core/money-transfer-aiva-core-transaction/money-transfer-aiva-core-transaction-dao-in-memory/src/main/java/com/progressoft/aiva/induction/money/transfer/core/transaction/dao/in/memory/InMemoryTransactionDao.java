@@ -33,10 +33,16 @@ public class InMemoryTransactionDao implements TransactionDao {
 
     @Override
     public Page<TransactionEntity> findAll(int page, int size, Instant createdFrom, Instant createdTo) {
-        List<TransactionEntity> content = transactions.stream()
+        List<TransactionEntity> allFilteredElements = transactions.stream()
                 .sorted(Comparator.comparing(TransactionEntity::getCreatedAt))
                 .filter(transactionEntity -> transactionEntity.getCreatedAt().isAfter(createdFrom)
                         && transactionEntity.getCreatedAt().isBefore(createdTo))
+                .toList();
+
+
+        long totalElements = allFilteredElements.size();
+
+        List<TransactionEntity> content = allFilteredElements.stream()
                 .skip((long) page * size)
                 .limit(size)
                 .toList();
@@ -44,8 +50,8 @@ public class InMemoryTransactionDao implements TransactionDao {
                 new Page.PageData(
                         page,
                         size,
-                        transactions.size(),
-                        Math.ceilDivExact(transactions.size(), size)
+                        totalElements,
+                        Math.toIntExact(Math.ceilDivExact(totalElements, (long) size))
                 ));
     }
 }
