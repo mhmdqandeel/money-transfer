@@ -1,21 +1,24 @@
 package com.progressoft.aiva.induction.money.transfer.core.shared.dao.page;
 
-import java.util.List;
-
 /**
  * @author By **Saif Al-Naimat**
- * @at **16:41, Sunday, 4/26/26**
+ * @at **17:06, Sunday, 4/26/26**
  */
-
-public record Page<T>(
-        List<T> content,
-        PageData pageData
+public record Page(
+        int page,
+        int size,
+        Direction direction
 ) {
-    public record PageData(
-            int page,
-            int size,
-            long totalElements,
-            int totalPages
-    ) {
+
+    public static Page of(int page, int size, Direction direction) {
+        return new Page(page, size, direction);
+    }
+
+    public static Page of(int page, int size) {
+        return new Page(page, size, Direction.ASC);
+    }
+
+    public static Page of(int size) {
+        return new Page(0, size, Direction.ASC);
     }
 }

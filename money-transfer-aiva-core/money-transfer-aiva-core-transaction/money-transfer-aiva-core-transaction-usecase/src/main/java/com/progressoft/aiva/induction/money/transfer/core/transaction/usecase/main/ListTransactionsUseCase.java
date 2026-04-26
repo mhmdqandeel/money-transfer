@@ -1,6 +1,8 @@
 package com.progressoft.aiva.induction.money.transfer.core.transaction.usecase.main;
 
+import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Direction;
 import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Page;
+import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Paged;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.FunctionalUseCase;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.page.PageRequest;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.page.PageResponse;
@@ -35,8 +37,10 @@ public class ListTransactionsUseCase implements FunctionalUseCase<PageRequest<Li
         Instant createdTo = Optional.ofNullable(request.getRequest().createdTo())
                 .orElse(Instant.MAX);
 
-        Page<TransactionEntity> pageDto = transactionDao.findAll(page, size, createdFrom, createdTo);
-        List<TransactionDto> content = pageDto.content()
+        Paged<TransactionEntity> pagedDto = transactionDao.findAll(Page.of(page, size, Direction.ASC),
+                createdFrom,
+                createdTo);
+        List<TransactionDto> content = pagedDto.content()
                 .stream()
                 .map(transactionEntity -> new TransactionDto(
                         transactionEntity.getUuid(),
@@ -49,9 +53,9 @@ public class ListTransactionsUseCase implements FunctionalUseCase<PageRequest<Li
                 .toList();
         return new PageResponse<>(
                 content,
-                pageDto.pageData().page(),
-                pageDto.pageData().size(),
-                pageDto.pageData().totalElements(),
-                pageDto.pageData().totalPages());
+                pagedDto.pageData().page(),
+                pagedDto.pageData().size(),
+                pagedDto.pageData().totalElements(),
+                pagedDto.pageData().totalPages());
     }
 }

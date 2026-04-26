@@ -1,7 +1,9 @@
 package com.progressoft.aiva.induction.money.transfer.core.transaction.dao.in.memory;
 
 
+import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Direction;
 import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Page;
+import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Paged;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionDao;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
 
@@ -9,6 +11,7 @@ import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public class InMemoryTransactionDao implements TransactionDao {
     private final List<TransactionEntity> transactions;
@@ -32,9 +35,16 @@ public class InMemoryTransactionDao implements TransactionDao {
     }
 
     @Override
-    public Page<TransactionEntity> findAll(int page, int size, Instant createdFrom, Instant createdTo) {
-        List<TransactionEntity> allFilteredElements = transactions.stream()
-                .sorted(Comparator.comparing(TransactionEntity::getCreatedAt))
+    public Paged<TransactionEntity> findAll(Page page, Instant createdFrom, Instant createdTo) {
+        Stream<TransactionEntity> stream = transactions.stream();
+
+        if (page.direction().equals(Direction.DESC)) {
+            stream = stream.sorted(Comparator.comparing(TransactionEntity::getCreatedAt).reversed());
+        } else {
+            stream = stream.sorted(Comparator.comparing(TransactionEntity::getCreatedAt));
+        }
+
+        List<TransactionEntity> allFilteredElements = stream
                 .filter(transactionEntity -> transactionEntity.getCreatedAt().isAfter(createdFrom)
                         && transactionEntity.getCreatedAt().isBefore(createdTo))
                 .toList();
@@ -43,15 +53,15 @@ public class InMemoryTransactionDao implements TransactionDao {
         long totalElements = allFilteredElements.size();
 
         List<TransactionEntity> content = allFilteredElements.stream()
-                .skip((long) page * size)
-                .limit(size)
+                .skip((long) page.page() * page.size())
+                .limit(page.size())
                 .toList();
-        return new Page<>(content,
-                new Page.PageData(
-                        page,
-                        size,
+        return new Paged<>(content,
+                new Paged.PageData(
+                        page.page(),
+                        page.size(),
                         totalElements,
-                        Math.toIntExact(Math.ceilDivExact(totalElements, (long) size))
+                        Math.toIntExact(Math.ceilDivExact(totalElements, (long) page.size()))
                 ));
     }
 }

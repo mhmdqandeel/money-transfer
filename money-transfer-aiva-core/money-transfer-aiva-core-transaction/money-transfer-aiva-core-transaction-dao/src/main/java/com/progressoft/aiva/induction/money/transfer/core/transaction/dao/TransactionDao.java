@@ -2,6 +2,7 @@ package com.progressoft.aiva.induction.money.transfer.core.transaction.dao;
 
 
 import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Page;
+import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Paged;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
 
 import java.time.Instant;
@@ -12,8 +13,7 @@ public interface TransactionDao {
 
     Optional<TransactionEntity> find(String uuid);
 
-    Page<TransactionEntity> findAll(int page,
-                                    int size,
-                                    Instant createdFrom,
-                                    Instant createdTo);
+    Paged<TransactionEntity> findAll(Page page,
+                                     Instant createdFrom,
+                                     Instant createdTo);
 }
