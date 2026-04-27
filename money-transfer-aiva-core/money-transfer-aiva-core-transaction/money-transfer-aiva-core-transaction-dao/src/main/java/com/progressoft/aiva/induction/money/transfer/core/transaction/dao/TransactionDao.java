@@ -9,6 +9,8 @@ import java.time.Instant;
 import java.util.Optional;
 
 public interface TransactionDao {
+    // CRUD
+
     TransactionEntity save(TransactionEntity transactionEntity);
 
     Optional<TransactionEntity> find(String uuid);
