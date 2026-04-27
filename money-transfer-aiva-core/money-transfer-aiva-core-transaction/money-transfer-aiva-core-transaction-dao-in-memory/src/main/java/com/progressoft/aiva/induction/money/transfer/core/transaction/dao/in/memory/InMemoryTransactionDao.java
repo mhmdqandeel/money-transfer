@@ -44,11 +44,10 @@ public class InMemoryTransactionDao implements TransactionDao {
             stream = stream.sorted(Comparator.comparing(TransactionEntity::getCreatedAt));
         }
 
-        List<TransactionEntity> allFilteredElements = stream
-                .filter(transactionEntity -> transactionEntity.getCreatedAt().isAfter(createdFrom)
-                        && transactionEntity.getCreatedAt().isBefore(createdTo))
+        List<TransactionEntity> allFilteredElements = stream.filter(transactionEntity ->
+                        !transactionEntity.getCreatedAt().isBefore(createdFrom)
+                                && !transactionEntity.getCreatedAt().isAfter(createdTo))
                 .toList();
-
 
         long totalElements = allFilteredElements.size();
 
@@ -61,7 +60,7 @@ public class InMemoryTransactionDao implements TransactionDao {
                         page.page(),
                         page.size(),
                         totalElements,
-                        Math.toIntExact(Math.ceilDivExact(totalElements, (long) page.size()))
+                        Math.toIntExact(Math.ceilDivExact(totalElements, page.size()))
                 ));
     }
 }

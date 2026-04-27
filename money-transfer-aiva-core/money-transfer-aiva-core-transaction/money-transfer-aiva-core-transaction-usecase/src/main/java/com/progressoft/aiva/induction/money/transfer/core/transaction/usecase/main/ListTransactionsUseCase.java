@@ -30,7 +30,7 @@ public class ListTransactionsUseCase implements FunctionalUseCase<PageRequest<Li
         Integer page = Optional.of(request.getPage())
                 .orElse(0);
         Integer size = Optional.of(request.getSize())
-                .filter(s -> s >= 100 || s < 1)
+                .filter(s -> s <= 100 && s > 0)
                 .orElse(100);
         Instant createdFrom = Optional.ofNullable(request.getRequest().createdFrom())
                 .orElse(Instant.MIN);
