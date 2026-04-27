@@ -4,9 +4,12 @@ import com.progressoft.aiva.induction.money.transfer.core.account.dao.AccountDao
 import com.progressoft.aiva.induction.money.transfer.core.account.dao.in.memory.InMemoryAccountDao;
 import com.progressoft.aiva.induction.money.transfer.core.account.factory.AccountUseCaseFactory;
 import com.progressoft.aiva.induction.money.transfer.core.account.factory.domain.AccountUseCaseDomainFactory;
+import com.progressoft.aiva.induction.money.transfer.core.account.function.impl.CsvAccountLoader;
 import com.progressoft.aiva.induction.money.transfer.core.account.usecase.AccountUseCaseDomainFactoryImpl;
 import com.progressoft.aiva.induction.money.transfer.core.account.usecase.AccountUseCaseFactoryImpl;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.ApplicationException;
+import com.progressoft.aiva.induction.money.transfer.core.shared.exception.ServerInternalError;
+import com.progressoft.aiva.induction.money.transfer.core.shared.exception.data.DefaultErrorMessage;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionDao;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.in.memory.InMemoryTransactionDao;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.TransactionUseCaseFactory;
@@ -19,6 +22,9 @@ import com.progressoft.aiva.induction.money.transfer.core.transaction.function.i
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecase.TransactionUseCaseFactoryImpl;
 import com.progressoft.aiva.induction.money.transfer.presentation.cli.app.CLIApp;
 
+import java.net.URISyntaxException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,6 +41,9 @@ public class MoneyTransferContext {
     public static void initializeAndRun() {
         AccountDao accountDao = new InMemoryAccountDao(new ArrayList<>());
         TransactionDao transactionDao = new InMemoryTransactionDao(new ArrayList<>());
+
+        initializeAccounts(accountDao);
+
         AmountValidator amountValidator = new JordanAmountValidator();
         List<BeneficiaryValidator> beneficiaryValidatorList = List.of(
                 new DefaultAliasBeneficiaryValidator(MIN_ALIAS_LENGTH, MAX_ALIAS_LENGTH),
@@ -54,10 +63,22 @@ public class MoneyTransferContext {
         CLIApp cliApp = new CLIApp(accountUseCaseFactory, transactionUseCaseFactory);
 
         try {
-            cliApp.run();
+            cliApp.start();
 
         } catch (ApplicationException e) {
             System.out.println(e.getError().getCode() + ": " + e.getError().getMessage());
+        }
+    }
+
+    private static void initializeAccounts(AccountDao accountDao) {
+        try {
+            Path accountsFile = Paths.get(MoneyTransferContext.class.getClassLoader().getResource("accounts.csv").toURI());
+            CsvAccountLoader loader = new CsvAccountLoader(accountsFile, accountDao);
+
+            loader.load();
+
+        } catch (URISyntaxException e) {
+            throw new ServerInternalError(DefaultErrorMessage.of("", e.getMessage()));
         }
     }
 
