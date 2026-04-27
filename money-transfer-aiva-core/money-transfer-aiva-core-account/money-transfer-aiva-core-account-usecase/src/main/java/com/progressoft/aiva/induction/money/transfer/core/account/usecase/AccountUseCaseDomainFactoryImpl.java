@@ -5,7 +5,7 @@ import com.progressoft.aiva.induction.money.transfer.core.account.dao.AccountDao
 import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
 import com.progressoft.aiva.induction.money.transfer.core.account.factory.domain.AccountUseCaseDomainFactory;
 import com.progressoft.aiva.induction.money.transfer.core.account.factory.domain.request.DeductAmountRequest;
-import com.progressoft.aiva.induction.money.transfer.core.account.usecase.domain.DeductAmountUseCaseUseCase;
+import com.progressoft.aiva.induction.money.transfer.core.account.usecase.domain.DeductAmountUseCase;
 import com.progressoft.aiva.induction.money.transfer.core.account.usecase.domain.FindAccountByAccountNumberUseCase;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.FunctionalUseCase;
 
@@ -16,11 +16,11 @@ import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.Functio
 public class AccountUseCaseDomainFactoryImpl implements AccountUseCaseDomainFactory {
 
     private final FindAccountByAccountNumberUseCase findAccountByAccountNumberUseCase;
-    private final DeductAmountUseCaseUseCase deductAmountUseCase;
+    private final DeductAmountUseCase deductAmountUseCase;
 
     public AccountUseCaseDomainFactoryImpl(AccountDao accountDao) {
         findAccountByAccountNumberUseCase = new FindAccountByAccountNumberUseCase(accountDao);
-        deductAmountUseCase = new DeductAmountUseCaseUseCase(accountDao);
+        deductAmountUseCase = new DeductAmountUseCase(accountDao);
     }
 
     @Override

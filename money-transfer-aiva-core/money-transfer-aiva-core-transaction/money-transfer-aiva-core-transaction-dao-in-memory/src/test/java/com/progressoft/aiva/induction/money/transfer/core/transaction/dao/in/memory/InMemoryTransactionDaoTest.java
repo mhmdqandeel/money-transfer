@@ -100,7 +100,7 @@ class InMemoryTransactionDaoTest {
 
     @Test
     void givenTransactionDaoWithOneTransaction_whenFind_thenReturnTheElement() {
-        TransactionEntity transaction =  new TransactionEntity(
+        TransactionEntity transaction = new TransactionEntity(
                 UUID.randomUUID().toString(),
                 new AccountEntity(UUID.randomUUID().toString(),
                         "112233445566",
@@ -120,9 +120,6 @@ class InMemoryTransactionDaoTest {
         assertTrue(retrievedTransaction.isPresent());
         assertEquals(transaction, retrievedTransaction.get());
     }
-
-
-
 
 
 }

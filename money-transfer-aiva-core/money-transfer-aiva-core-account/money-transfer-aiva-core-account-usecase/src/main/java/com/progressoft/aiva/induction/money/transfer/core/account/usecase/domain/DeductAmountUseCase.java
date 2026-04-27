@@ -15,7 +15,7 @@ import java.math.BigDecimal;
  * @at **15:50, Sunday, 4/26/26**
  */
 @AllArgsConstructor
-public class DeductAmountUseCaseUseCase implements FunctionalUseCase<DeductAmountRequest, AccountEntity> {
+public class DeductAmountUseCase implements FunctionalUseCase<DeductAmountRequest, AccountEntity> {
 
     private final AccountDao accountDao;
 
