@@ -81,15 +81,15 @@ class InMemoryAccountDaoTest {
     }
 
     @Test
-    void givenEmptyAccountDao_whenFindByUuid_thenReturnEmptyOptional() {
-        Optional<AccountEntity> account = accountDao.findByUuid("Not existing value");
+    void givenEmptyAccountDao_whenFind_thenReturnEmptyOptional() {
+        Optional<AccountEntity> account = accountDao.find("Not existing value");
 
         assertEquals(Optional.empty(), account);
         assertTrue(account.isEmpty());
     }
 
     @Test
-    void givenAccountDaoWithOneAccount_whenFindByUuid_thenReturnTheElement() {
+    void givenAccountDaoWithOneAccount_whenFind_thenReturnTheElement() {
         AccountEntity account = new AccountEntity(
                 UUID.randomUUID().toString(),
                 "112233445566",
@@ -100,14 +100,14 @@ class InMemoryAccountDaoTest {
 
         accountDao.save(account);
 
-        Optional<AccountEntity> retrievedAccount = accountDao.findByUuid(account.getUuid());
+        Optional<AccountEntity> retrievedAccount = accountDao.find(account.getUuid());
 
         assertTrue(retrievedAccount.isPresent());
         assertEquals(account, retrievedAccount.get());
     }
 
     @Test
-    void givenAccountDaoWithMultipleAccounts_whenFindByUuidAll_thenReturnElements() {
+    void givenAccountDaoWithMultipleAccounts_whenFindAll_thenReturnElements() {
         AccountEntity account = new AccountEntity(
                 UUID.randomUUID().toString(),
                 "112233445566",

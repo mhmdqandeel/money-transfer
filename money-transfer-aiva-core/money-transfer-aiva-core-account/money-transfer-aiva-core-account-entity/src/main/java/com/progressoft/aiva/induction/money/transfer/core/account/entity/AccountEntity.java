@@ -1,6 +1,8 @@
 package com.progressoft.aiva.induction.money.transfer.core.account.entity;
 
+import com.progressoft.aiva.induction.money.transfer.core.shared.entity.Entity;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -10,10 +12,20 @@ import java.time.Instant;
  * @at **10:54, Monday, 4/13/26**
  */
 @Data
-public class AccountEntity {
-    private final String uuid;
+@EqualsAndHashCode(callSuper = true)
+public class AccountEntity extends Entity {
     private final String accountNumber;
     private final BigDecimal balance;
     private final String currency;
-    private final Instant createdAt;
+
+    public AccountEntity(String uuid,
+                         String accountNumber,
+                         BigDecimal balance,
+                         String currency,
+                         Instant createdAt) {
+        super(uuid, createdAt);
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+        this.currency = currency;
+    }
 }

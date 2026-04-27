@@ -8,6 +8,7 @@ import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.Transa
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
 
 import java.time.Instant;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -33,6 +34,11 @@ public class InMemoryTransactionDao implements TransactionDao {
         return transactions.stream()
                 .filter(t -> t.getUuid().equals(uuid))
                 .findFirst();
+    }
+
+    @Override
+    public List<TransactionEntity> findAll() {
+        return Collections.unmodifiableList(transactions);
     }
 
     @Override

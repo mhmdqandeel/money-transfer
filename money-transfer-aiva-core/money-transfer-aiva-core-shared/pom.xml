@@ -15,6 +15,7 @@
         <module>money-transfer-aiva-core-shared-usecase</module>
         <module>money-transfer-aiva-core-shared-exception</module>
         <module>money-transfer-aiva-core-shared-dao</module>
+        <module>money-transfer-aiva-core-shared-entity</module>
     </modules>
 
 

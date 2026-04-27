@@ -42,6 +42,11 @@ public class FakeTransactionDao implements TransactionDao {
                 .findFirst();
     }
 
+    @Override
+    public List<TransactionEntity> findAll() {
+        return List.of();
+    }
+
 
     @Override
     public Paged<TransactionEntity> findAll(Page page, Instant createdFrom, Instant createdTo) {

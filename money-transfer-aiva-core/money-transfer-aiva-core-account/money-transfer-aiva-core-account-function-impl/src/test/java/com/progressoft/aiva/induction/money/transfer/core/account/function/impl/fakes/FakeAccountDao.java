@@ -34,7 +34,7 @@ public class FakeAccountDao implements AccountDao {
     }
 
     @Override
-    public Optional<AccountEntity> findByUuid(String uuid) {
+    public Optional<AccountEntity> find(String uuid) {
         return Optional.empty();
     }
 
