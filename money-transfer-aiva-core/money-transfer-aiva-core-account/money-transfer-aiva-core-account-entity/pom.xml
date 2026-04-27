@@ -17,6 +17,11 @@
             <artifactId>money-transfer-aiva-core-shared-entity</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
+        <dependency>
+            <groupId>${project.parent.groupId}</groupId>
+            <artifactId>money-transfer-aiva-core-account-identity</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
     </dependencies>
 
 </project>

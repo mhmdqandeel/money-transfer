@@ -12,6 +12,7 @@
     <artifactId>money-transfer-aiva-core-account</artifactId>
     <packaging>pom</packaging>
     <modules>
+        <module>money-transfer-aiva-core-account-identity</module>
         <module>money-transfer-aiva-core-account-entity</module>
         <module>money-transfer-aiva-core-account-dao</module>
         <module>money-transfer-aiva-core-account-dao-in-memory</module>

@@ -14,7 +14,7 @@
     <dependencies>
         <dependency>
             <groupId>${project.parent.groupId}</groupId>
-            <artifactId>money-transfer-aiva-core-shared-entity</artifactId>
+            <artifactId>money-transfer-aiva-core-shared-identity</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
     </dependencies>
