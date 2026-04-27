@@ -14,6 +14,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 public class InMemoryTransactionDao implements TransactionDao {
+    // CRUD IMPL
     private final List<TransactionEntity> transactions;
 
     public InMemoryTransactionDao(List<TransactionEntity> transactions) {
