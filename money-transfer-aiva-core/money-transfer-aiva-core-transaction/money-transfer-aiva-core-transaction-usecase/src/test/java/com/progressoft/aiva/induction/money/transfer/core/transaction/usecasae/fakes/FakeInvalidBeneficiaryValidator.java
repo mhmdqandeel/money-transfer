@@ -9,7 +9,7 @@ import com.progressoft.aiva.induction.money.transfer.core.transaction.function.B
  * @author rashedalmaaitah
  * @since 4/22/26
  */
-public class FakeInValidBeneficiaryValidator implements BeneficiaryValidator {
+public class FakeInvalidBeneficiaryValidator implements BeneficiaryValidator {
     @Override
     public BeneficiaryType type() {
         return BeneficiaryType.ALIAS;

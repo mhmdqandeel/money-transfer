@@ -18,14 +18,13 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author rashedalmaaitah
@@ -33,42 +32,38 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 class ListTransactionsUseCaseTest {
 
-    private FakeTransactionDao dao;
-    private ListTransactionsUseCase useCase;
+    private FakeTransactionDao fakeTransactionDao;
+    private ListTransactionsUseCase listTransactionsUseCase;
 
     @BeforeEach
     void setup() {
-        dao = new FakeTransactionDao(new ArrayList<>());
-        useCase = new ListTransactionsUseCase(dao);
+        fakeTransactionDao = new FakeTransactionDao(new ArrayList<>());
+        listTransactionsUseCase = new ListTransactionsUseCase(fakeTransactionDao);
     }
-
 
     @ParameterizedTest
     @MethodSource("provideValidTimeRanges")
-    void givenValidTimeRanges_whenExecute_thenDontThrow(Instant from, Instant to) {
+    void givenValidTimeRanges_whenExecute_thenDoesNotThrow(Instant from, Instant to) {
         ListTransactionsRequest request = new ListTransactionsRequest(from, to);
         var pagedRequest = new PageRequest<>(0, 10, request);
 
-        assertDoesNotThrow(() -> useCase.execute(pagedRequest));
+        assertDoesNotThrow(() -> listTransactionsUseCase.execute(pagedRequest));
     }
 
     @Test
     void givenValidRequest_whenExecute_thenDelegateToDAOAndReturnMappedResponse() {
-        List<TransactionEntity> expectedData = provideTransactionEntityList()
-                .stream()
-                .sorted(Comparator.comparing(TransactionEntity::getCreatedAt))
-                .toList();
+        List<TransactionEntity> expectedData = provideTransactionEntityList();
 
-        dao = new FakeTransactionDao(expectedData);
-        useCase = new ListTransactionsUseCase(dao);
+        fakeTransactionDao = new FakeTransactionDao(expectedData);
+        listTransactionsUseCase = new ListTransactionsUseCase(fakeTransactionDao);
 
         ListTransactionsRequest request = new ListTransactionsRequest(null, null);
         var pagedRequest = new PageRequest<>(0, 10, request);
 
-        PageResponse<TransactionDto> result = useCase.execute(pagedRequest);
+        PageResponse<TransactionDto> result = listTransactionsUseCase.execute(pagedRequest);
 
         // Verify the use case correctly delegates to the DAO
-        assertEquals(1, dao.getFindAllWithPageAndFilterCounter());
+        assertEquals(1, fakeTransactionDao.getFindAllWithPageAndFilterCounter());
 
         // Verify the use case returns the correct page metadata
         assertEquals(0, result.page());
@@ -76,17 +71,17 @@ class ListTransactionsUseCaseTest {
         assertEquals(expectedData.size(), result.totalElements());
 
         // Verify the objects are correctly mapped to DTOs
-        assertEquals(expectedData.size(), result.content().size());
-        for (int i = 0; i < expectedData.size(); i++) {
-            TransactionEntity entity = expectedData.get(i);
-            TransactionDto dto = result.content().get(i);
-
-            assertEquals(entity.getDebitAccount().getAccountNumber(), dto.debitAccountNo());
-            assertEquals(entity.getAmount(), dto.amount());
-            assertEquals(entity.getBeneficiaryType().toString(), dto.beneficiaryType());
-            assertEquals(entity.getBeneficiaryValue(), dto.beneficiaryValue());
-            assertEquals(entity.getCreatedAt(), dto.createdAt());
-        }
+        List<TransactionDto> expectedDtos = expectedData.stream()
+                .map(entity -> new TransactionDto(
+                        entity.getUuid(),
+                        entity.getDebitAccount().getAccountNumber(),
+                        entity.getAmount(),
+                        entity.getBeneficiaryValue(),
+                        entity.getBeneficiaryType().name(),
+                        entity.getCreatedAt()
+                ))
+                .toList();
+        assertEquals(expectedDtos, result.content());
     }
 
     @ParameterizedTest
@@ -95,7 +90,7 @@ class ListTransactionsUseCaseTest {
         ListTransactionsRequest request = new ListTransactionsRequest(null, null);
         var pagedRequest = new PageRequest<>(0, invalidSize, request);
 
-        PageResponse<TransactionDto> response = assertDoesNotThrow(() -> useCase.execute(pagedRequest));
+        PageResponse<TransactionDto> response = listTransactionsUseCase.execute(pagedRequest);
         assertEquals(100, response.size());
     }
 
@@ -105,24 +100,53 @@ class ListTransactionsUseCaseTest {
         int size = 10;
         var pagedRequest = new PageRequest<>(0, size, request);
 
-        PageResponse<TransactionDto> response = assertDoesNotThrow(() -> useCase.execute(pagedRequest));
+        PageResponse<TransactionDto> response = listTransactionsUseCase.execute(pagedRequest);
         assertEquals(size, response.size());
     }
 
     @Test
-    void givenNUllCreatedFrom_whenExecute_thenDoesntThrow() {
-        ListTransactionsRequest request = new ListTransactionsRequest(null, Instant.now().plus(100, ChronoUnit.MINUTES));
+    void givenEmptyTransactions_whenExecute_thenReturnEmptyResponse() {
+        ListTransactionsRequest request = new ListTransactionsRequest(null, null);
         var pagedRequest = new PageRequest<>(0, 10, request);
 
-        assertDoesNotThrow(() -> useCase.execute(pagedRequest));
+        PageResponse<TransactionDto> result = listTransactionsUseCase.execute(pagedRequest);
+
+        assertEquals(0, result.page());
+        assertEquals(10, result.size());
+        assertEquals(0, result.totalElements());
+        assertTrue(result.content().isEmpty());
     }
 
     @Test
-    void givenNUllCreatedTo_whenExecute_thenDoesntThrow() {
-        ListTransactionsRequest request = new ListTransactionsRequest(Instant.now(), null);
+    void givenFromAfterTo_whenExecute_thenReturnEmptyResponse() {
+        List<TransactionEntity> transactions = provideTransactionEntityList();
+        fakeTransactionDao = new FakeTransactionDao(transactions);
+        listTransactionsUseCase = new ListTransactionsUseCase(fakeTransactionDao);
+
+        Instant from = Instant.now().plusSeconds(100);
+        Instant to = Instant.now().plusSeconds(50);
+        ListTransactionsRequest request = new ListTransactionsRequest(from, to);
         var pagedRequest = new PageRequest<>(0, 10, request);
 
-        assertDoesNotThrow(() -> useCase.execute(pagedRequest));
+        PageResponse<TransactionDto> result = listTransactionsUseCase.execute(pagedRequest);
+
+        assertEquals(0, result.totalElements());
+        assertTrue(result.content().isEmpty());
+    }
+
+    @Test
+    void givenNullCreatedFromAndTo_whenExecute_thenDAOReceivesInstantMinAndMax() {
+        fakeTransactionDao = new FakeTransactionDao(new ArrayList<>());
+        listTransactionsUseCase = new ListTransactionsUseCase(fakeTransactionDao);
+
+        ListTransactionsRequest request = new ListTransactionsRequest(null, null);
+        var pagedRequest = new PageRequest<>(0, 10, request);
+
+        listTransactionsUseCase.execute(pagedRequest);
+
+        // Verify that the DAO received Instant.MIN and Instant.MAX instead of nulls
+        assertEquals(Instant.MIN, fakeTransactionDao.getCreatedFrom());
+        assertEquals(Instant.MAX, fakeTransactionDao.getCreatedTo());
     }
 
     private static Stream<Arguments> provideValidTimeRanges() {

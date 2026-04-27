@@ -4,12 +4,14 @@ import com.progressoft.aiva.induction.money.transfer.core.account.entity.Account
 import com.progressoft.aiva.induction.money.transfer.core.account.factory.domain.request.DeductAmountRequest;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.BadRequestException;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.NotAcceptableException;
+import com.progressoft.aiva.induction.money.transfer.core.shared.exception.ServerInternalError;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.data.DefaultErrorMessage;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.FunctionalUseCase;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.embedded.BeneficiaryType;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.request.MakeTransactionRequest;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.function.BeneficiaryValidator;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeAccountUseCaseDomainFactory;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeInValidBeneficiaryValidator;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeInvalidBeneficiaryValidator;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeInvalidAmountValidator;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeTransactionDao;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeValidAmountValidator;
@@ -54,11 +56,12 @@ class MakeTransactionUseCaseTest {
     }
 
     @Test
-    void givenInvalidMissingBeneficiaryType_whenExecute_thenThrow() {
+//    void givenInvalidMissingBeneficiaryType_whenExecute_thenThrow() {
+    void givenFakeInvalidBeneficiaryValidator_whenExecute_thenThrow() {
         FakeTransactionDao transactionDao = new FakeTransactionDao(new ArrayList<>());
         MakeTransactionUseCase useCase = new MakeTransactionUseCase(
                 new FakeValidAmountValidator(),
-                List.of(new FakeInValidBeneficiaryValidator()),
+                List.of(new FakeInvalidBeneficiaryValidator()),
                 new FakeAccountUseCaseDomainFactory(null, null),
                 transactionDao
         );
@@ -69,6 +72,35 @@ class MakeTransactionUseCaseTest {
 
         var badRequestException = assertThrows(BadRequestException.class, () -> useCase.execute(invalidRequest));
         assertEquals("INVALID_BENEFICIARY", badRequestException.getError().getCode());
+        assertEquals(0, transactionDao.getSaveCounter());
+    }
+
+    @Test
+    void givenMissingBeneficiaryValidator_whenExecute_thenThrow() {
+        FakeTransactionDao transactionDao = new FakeTransactionDao(new ArrayList<>());
+        MakeTransactionUseCase useCase = new MakeTransactionUseCase(
+                new FakeValidAmountValidator(),
+                List.of(new BeneficiaryValidator() {
+                    @Override
+                    public BeneficiaryType type() {
+                        return BeneficiaryType.ALIAS;
+                    }
+
+                    @Override
+                    public void validate(String input) {
+                    }
+                }),
+                new FakeAccountUseCaseDomainFactory(null, null),
+                transactionDao
+        );
+
+        MakeTransactionRequest invalidRequest = new MakeTransactionRequest("ACN",
+                "Rashed",
+                BeneficiaryType.IBAN, // No impl for IBAN
+                BigDecimal.TEN);
+
+        var serverInternalError = assertThrows(ServerInternalError.class, () -> useCase.execute(invalidRequest));
+        assertEquals("Undefined Beneficiary Type: %s".formatted(BeneficiaryType.IBAN), serverInternalError.getError().getMessage());
         assertEquals(0, transactionDao.getSaveCounter());
     }
 

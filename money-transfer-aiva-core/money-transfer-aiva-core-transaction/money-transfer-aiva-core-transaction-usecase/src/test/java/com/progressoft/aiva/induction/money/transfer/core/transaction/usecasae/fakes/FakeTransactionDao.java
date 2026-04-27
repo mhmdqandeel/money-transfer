@@ -15,16 +15,18 @@ import java.util.Optional;
  * @author rashedalmaaitah
  * @since 4/22/26
  */
+@Getter
 @RequiredArgsConstructor
 public class FakeTransactionDao implements TransactionDao {
 
     private final List<TransactionEntity> transactions;
 
-    @Getter
     private int saveCounter = 0;
 
-    @Getter
     private int findAllWithPageAndFilterCounter = 0;
+
+    private Instant createdFrom;
+    private Instant createdTo;
 
     @Override
     public TransactionEntity save(TransactionEntity transactionEntity) {
@@ -44,6 +46,9 @@ public class FakeTransactionDao implements TransactionDao {
     @Override
     public Paged<TransactionEntity> findAll(Page page, Instant createdFrom, Instant createdTo) {
         findAllWithPageAndFilterCounter++;
+
+        this.createdFrom = createdFrom;
+        this.createdTo = createdTo;
 
         List<TransactionEntity> filtered = transactions.stream()
                 .filter(t -> Optional.ofNullable(createdFrom)
