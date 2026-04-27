@@ -10,7 +10,7 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public class PageRequest<T> {
-    private final T request;
     private final int page;
     private final int size;
+    private final T request;
 }

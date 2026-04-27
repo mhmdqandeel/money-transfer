@@ -8,8 +8,12 @@
         <artifactId>money-transfer-aiva-presentation</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
-
+    <packaging>pom</packaging>
     <artifactId>money-transfer-aiva-presentation-cli</artifactId>
 
+    <modules>
+        <module>money-transfer-aiva-presentation-cli-context</module>
+        <module>money-transfer-aiva-presentation-cli-app</module>
+    </modules>
 
 </project>
