@@ -1,8 +1,7 @@
-package com.progressoft.aiva.induction.money.transfer.core.account.dao.impl;
+package com.progressoft.aiva.induction.money.transfer.core.account.dao.in.memory;
 
-import com.progressoft.aiva.induction.money.transfer.core.account.dao.AccountDao;
-import com.progressoft.aiva.induction.money.transfer.core.account.dao.in.memory.InMemoryAccountDao;
-import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
+import com.progressoft.aiva.induction.money.transfer.core.account.fakes.FakeAccountIdentityImpl;
+import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,8 +22,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class InMemoryAccountDaoTest {
 
-    private List<AccountEntity> accountStorage;
-    private AccountDao accountDao;
+    private List<AccountIdentity> accountStorage;
+    private InMemoryAccountDao accountDao;
 
     @BeforeEach
     void setupAccountDao() {
@@ -34,7 +33,7 @@ class InMemoryAccountDaoTest {
 
     @Test
     void givenAccountEntity_WhenSave_thenAdd() {
-        AccountEntity accountEntity = new AccountEntity(
+        FakeAccountIdentityImpl accountEntity = new FakeAccountIdentityImpl(
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
@@ -46,15 +45,15 @@ class InMemoryAccountDaoTest {
 
 
         assertEquals(1, accountStorage.size());
-        AccountEntity savedEntity = accountStorage.getFirst();
+        AccountIdentity savedEntity = accountStorage.getFirst();
         assertEquals(accountEntity, savedEntity);
         assertSame(accountEntity, savedEntity);
 
     }
 
     @Test
-    void givenUpdatedAccountEntity_WhenSave_thenUpdateExisting() {
-        AccountEntity originalAccount = new AccountEntity(
+    void givenUpdatedFakeAccountIdentityImpl_WhenSave_thenUpdateExisting() {
+        FakeAccountIdentityImpl originalAccount = new FakeAccountIdentityImpl(
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
@@ -62,7 +61,7 @@ class InMemoryAccountDaoTest {
                 Instant.now()
         );
 
-        AccountEntity updatedAccount = new AccountEntity(
+        FakeAccountIdentityImpl updatedAccount = new FakeAccountIdentityImpl(
                 originalAccount.getUuid(),
                 "112238445566",
                 BigDecimal.ONE,
@@ -74,7 +73,7 @@ class InMemoryAccountDaoTest {
         accountDao.save(updatedAccount);
 
         assertEquals(1, accountStorage.size());
-        AccountEntity savedEntity = accountStorage.getFirst();
+        AccountIdentity savedEntity = accountStorage.getFirst();
         assertEquals(updatedAccount, savedEntity);
         assertSame(updatedAccount, savedEntity);
 
@@ -82,7 +81,7 @@ class InMemoryAccountDaoTest {
 
     @Test
     void givenEmptyAccountDao_whenFind_thenReturnEmptyOptional() {
-        Optional<AccountEntity> account = accountDao.find("Not existing value");
+        Optional<AccountIdentity> account = accountDao.find("Not existing value");
 
         assertEquals(Optional.empty(), account);
         assertTrue(account.isEmpty());
@@ -90,7 +89,7 @@ class InMemoryAccountDaoTest {
 
     @Test
     void givenAccountDaoWithOneAccount_whenFind_thenReturnTheElement() {
-        AccountEntity account = new AccountEntity(
+        FakeAccountIdentityImpl account = new FakeAccountIdentityImpl(
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
@@ -100,7 +99,7 @@ class InMemoryAccountDaoTest {
 
         accountDao.save(account);
 
-        Optional<AccountEntity> retrievedAccount = accountDao.find(account.getUuid());
+        Optional<AccountIdentity> retrievedAccount = accountDao.find(account.getUuid());
 
         assertTrue(retrievedAccount.isPresent());
         assertEquals(account, retrievedAccount.get());
@@ -108,14 +107,14 @@ class InMemoryAccountDaoTest {
 
     @Test
     void givenAccountDaoWithMultipleAccounts_whenFindAll_thenReturnElements() {
-        AccountEntity account = new AccountEntity(
+        FakeAccountIdentityImpl account = new FakeAccountIdentityImpl(
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
                 "JOD",
                 Instant.now()
         );
-        AccountEntity account2 = new AccountEntity(
+        FakeAccountIdentityImpl account2 = new FakeAccountIdentityImpl(
                 UUID.randomUUID().toString(),
                 "112999996",
                 BigDecimal.TEN,
@@ -126,20 +125,20 @@ class InMemoryAccountDaoTest {
         accountDao.save(account);
         accountDao.save(account2);
 
-        List<AccountEntity> retrievedAccounts = accountDao.findAll();
+        List<AccountIdentity> retrievedAccounts = accountDao.findAll();
 
         assertEquals(List.of(account, account2), retrievedAccounts);
     }
 
     @Test
     void givenNonExistingAccount_whenFindByAccountNumber_thenReturnEmptyOptional() {
-        Optional<AccountEntity> accountEntity = accountDao.findByAccountNumber("123");
+        Optional<AccountIdentity> accountEntity = accountDao.findByAccountNumber("123");
         assertTrue(accountEntity.isEmpty());
     }
 
     @Test
-    void givenExistingAccount_whenFindByAccountNumber_thenReturnAccountEntity() {
-        AccountEntity account = new AccountEntity(
+    void givenExistingAccount_whenFindByAccountNumber_thenReturnFakeAccountIdentityImpl() {
+        FakeAccountIdentityImpl account = new FakeAccountIdentityImpl(
                 UUID.randomUUID().toString(),
                 "112233445566",
                 BigDecimal.TEN,
@@ -148,7 +147,7 @@ class InMemoryAccountDaoTest {
         );
 
         accountDao.save(account);
-        Optional<AccountEntity> accountEntity = accountDao.findByAccountNumber("112233445566");
+        Optional<AccountIdentity> accountEntity = accountDao.findByAccountNumber("112233445566");
 
         assertTrue(accountEntity.isPresent());
         assertEquals(account, accountEntity.get());

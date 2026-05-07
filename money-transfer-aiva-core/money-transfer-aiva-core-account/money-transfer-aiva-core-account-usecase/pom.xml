@@ -32,6 +32,11 @@
             <artifactId>money-transfer-aiva-core-account-dao</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
+        <dependency>
+            <groupId>${project.parent.groupId}</groupId>
+            <artifactId>money-transfer-aiva-core-account-fake</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
     </dependencies>
 
 </project>

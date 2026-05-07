@@ -1,12 +1,13 @@
 package com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.main;
 
-import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
+import com.progressoft.aiva.induction.money.transfer.core.account.fakes.FakeAccountIdentityImpl;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.page.PageRequest;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.page.PageResponse;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.embedded.BeneficiaryType;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.request.ListTransactionsRequest;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.response.TransactionDto;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.identity.TransactionIdentity;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.fake.FakeTransactionIdentityImpl;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeTransactionDao;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecase.main.ListTransactionsUseCase;
 import org.junit.jupiter.api.BeforeEach;
@@ -52,7 +53,7 @@ class ListTransactionsUseCaseTest {
 
     @Test
     void givenValidRequest_whenExecute_thenDelegateToDAOAndReturnMappedResponse() {
-        List<TransactionEntity> expectedData = provideTransactionEntityList();
+        List<TransactionIdentity> expectedData = provideTransactionIdentityList();
 
         fakeTransactionDao = new FakeTransactionDao(expectedData);
         listTransactionsUseCase = new ListTransactionsUseCase(fakeTransactionDao);
@@ -119,7 +120,7 @@ class ListTransactionsUseCaseTest {
 
     @Test
     void givenFromAfterTo_whenExecute_thenReturnEmptyResponse() {
-        List<TransactionEntity> transactions = provideTransactionEntityList();
+        List<TransactionIdentity> transactions = provideTransactionIdentityList();
         fakeTransactionDao = new FakeTransactionDao(transactions);
         listTransactionsUseCase = new ListTransactionsUseCase(fakeTransactionDao);
 
@@ -158,10 +159,10 @@ class ListTransactionsUseCaseTest {
         );
     }
 
-    private List<TransactionEntity> provideTransactionEntityList() {
+    private List<TransactionIdentity> provideTransactionIdentityList() {
         Instant now = Instant.now();
 
-        AccountEntity account1 = new AccountEntity(
+        FakeAccountIdentityImpl account1 = new FakeAccountIdentityImpl(
                 "ACC1",
                 "123456789",
                 BigDecimal.valueOf(1000),
@@ -169,7 +170,7 @@ class ListTransactionsUseCaseTest {
                 now
         );
 
-        AccountEntity account2 = new AccountEntity(
+        FakeAccountIdentityImpl account2 = new FakeAccountIdentityImpl(
                 "ACC2",
                 "987654321",
                 BigDecimal.valueOf(2000),
@@ -177,7 +178,7 @@ class ListTransactionsUseCaseTest {
                 now
         );
 
-        TransactionEntity transaction1 = new TransactionEntity(
+        TransactionIdentity transaction1 = new FakeTransactionIdentityImpl(
                 "A1",
                 account1,
                 BigDecimal.TEN,
@@ -186,7 +187,7 @@ class ListTransactionsUseCaseTest {
                 now
         );
 
-        TransactionEntity transaction2 = new TransactionEntity(
+        TransactionIdentity transaction2 = new FakeTransactionIdentityImpl(
                 "A2",
                 account2,
                 BigDecimal.valueOf(50),

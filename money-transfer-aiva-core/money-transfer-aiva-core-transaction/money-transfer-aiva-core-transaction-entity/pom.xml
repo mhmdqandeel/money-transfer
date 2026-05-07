@@ -19,13 +19,19 @@
         </dependency>
         <dependency>
             <groupId>${project.parent.groupId}</groupId>
-            <artifactId>money-transfer-aiva-core-account-entity</artifactId>
+            <artifactId>money-transfer-aiva-core-account-identity</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
             <groupId>${project.parent.groupId}</groupId>
             <artifactId>money-transfer-aiva-core-transaction-entity-embedded</artifactId>
             <version>${project.parent.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.progressoft.aiva.induction.money.transfer</groupId>
+            <artifactId>money-transfer-aiva-core-transaction-identity</artifactId>
+            <version>1.0-SNAPSHOT</version>
+            <scope>compile</scope>
         </dependency>
     </dependencies>
 

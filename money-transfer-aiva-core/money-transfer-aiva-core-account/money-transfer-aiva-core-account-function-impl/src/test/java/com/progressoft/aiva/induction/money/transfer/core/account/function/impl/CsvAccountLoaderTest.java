@@ -1,8 +1,10 @@
 package com.progressoft.aiva.induction.money.transfer.core.account.function.impl;
 
-import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
+import com.progressoft.aiva.induction.money.transfer.core.account.dao.AccountCreator;
+import com.progressoft.aiva.induction.money.transfer.core.account.fakes.FakeAccountIdentityImpl;
 import com.progressoft.aiva.induction.money.transfer.core.account.function.AccountLoader;
 import com.progressoft.aiva.induction.money.transfer.core.account.function.impl.fakes.FakeAccountDao;
+import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
 import lombok.val;
 import org.junit.jupiter.api.Test;
 
@@ -26,25 +28,31 @@ class CsvAccountLoaderTest {
     void givenCsvAccountLoader_whenLoad_ThenAccountLoaded() throws IOException, URISyntaxException {
         // Load test account.csv and map to account entities and count them.
         Path accountsFile = Paths.get(CsvAccountLoaderTest.class.getClassLoader().getResource("TestAccounts.csv").toURI());
+
+        FakeAccountDao accountDao = new FakeAccountDao();
+        AccountCreator creator = accountDao.creator(); // TODO CHECK CALLS
+
+
         val accountEntities = Files.readAllLines(accountsFile)
                 .stream()
                 .map(line -> line.split(","))
-                .map(values -> new AccountEntity(UUID.randomUUID().toString(),
+                .map(values -> new FakeAccountIdentityImpl(UUID.randomUUID().toString(),
                         values[0],
                         new BigDecimal(values[1]),
                         "JOD",
                         Instant.now()))
                 .toList();
-        FakeAccountDao accountDao = new FakeAccountDao();
+
         AccountLoader accountLoader = new CsvAccountLoader(accountsFile, accountDao);
         accountLoader.load();
         assertEquals(accountEntities.size(), accountDao.getSaveCounter());
         assertTrue(allEqualsWithoutID(accountEntities, accountDao.getSavedAccounts()));
+
     }
 
-    private boolean allEqualsWithoutID(List<AccountEntity> expected, List<AccountEntity> actual) {
-        List<AccountEntity> actualAccounts = new ArrayList<>(actual);
-        for (AccountEntity expectedAccount : expected) {
+    private boolean allEqualsWithoutID(List<FakeAccountIdentityImpl> expected, List<AccountIdentity> actual) {
+        for (AccountIdentity expectedAccount : expected) {
+            List<AccountIdentity> actualAccounts = new ArrayList<>(actual);
             boolean removed = actualAccounts.removeIf(accountEntity ->
                     accountEntity.getAccountNumber().equals(expectedAccount.getAccountNumber())
             && accountEntity.getCurrency().equals(expectedAccount.getCurrency())

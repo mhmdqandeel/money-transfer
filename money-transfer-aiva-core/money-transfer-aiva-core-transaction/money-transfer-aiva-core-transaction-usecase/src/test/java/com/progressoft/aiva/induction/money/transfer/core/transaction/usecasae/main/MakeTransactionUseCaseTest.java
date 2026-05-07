@@ -1,7 +1,8 @@
 package com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.main;
 
-import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
 import com.progressoft.aiva.induction.money.transfer.core.account.factory.domain.request.DeductAmountRequest;
+import com.progressoft.aiva.induction.money.transfer.core.account.fakes.FakeAccountIdentityImpl;
+import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.BadRequestException;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.NotAcceptableException;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.ServerInternalError;
@@ -176,16 +177,16 @@ class MakeTransactionUseCaseTest {
         assertEquals(1, validDeductFromAccountUseCaseCounter);
     }
 
-    private FunctionalUseCase<DeductAmountRequest, AccountEntity> invalidDeductFromAccountUseCase() {
+    private FunctionalUseCase<DeductAmountRequest, AccountIdentity> invalidDeductFromAccountUseCase() {
         return (request) -> {
             throw new NotAcceptableException(DefaultErrorMessage.of("INVALID_DEDUCT", ""));
         };
     }
 
-    private FunctionalUseCase<DeductAmountRequest, AccountEntity> validDeductFromAccountUseCase() {
+    private FunctionalUseCase<DeductAmountRequest, AccountIdentity> validDeductFromAccountUseCase() {
         return (accountNumber) -> {
             validDeductFromAccountUseCaseCounter++;
-            return new AccountEntity(
+            return new FakeAccountIdentityImpl(
                     UUID.randomUUID().toString(),
                     "Rashed-100",
                     BigDecimal.TEN,
@@ -196,16 +197,16 @@ class MakeTransactionUseCaseTest {
     }
 
 
-    private FunctionalUseCase<String, AccountEntity> invalidFindAccountByAccountNumberUseCase() {
+    private FunctionalUseCase<String, AccountIdentity> invalidFindAccountByAccountNumberUseCase() {
         return (accountNumber) -> {
             throw new NotAcceptableException(DefaultErrorMessage.of("ACCNT_NOT_FOUND", ""));
         };
     }
 
-    private FunctionalUseCase<String, AccountEntity> validFindAccountByAccountNumberUseCase() {
+    private FunctionalUseCase<String, AccountIdentity> validFindAccountByAccountNumberUseCase() {
         return (accountNumber) -> {
             validFindAccountByAccountNumberUseCaseCounter++;
-            return new AccountEntity(
+            return new FakeAccountIdentityImpl(
                     UUID.randomUUID().toString(),
                     "Rashed-100",
                     BigDecimal.TEN,

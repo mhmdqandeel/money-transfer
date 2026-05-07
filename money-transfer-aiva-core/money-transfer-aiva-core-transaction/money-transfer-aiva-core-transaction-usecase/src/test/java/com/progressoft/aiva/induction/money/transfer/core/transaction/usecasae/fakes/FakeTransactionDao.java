@@ -2,8 +2,11 @@ package com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.
 
 import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Page;
 import com.progressoft.aiva.induction.money.transfer.core.shared.dao.page.Paged;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionCreator;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionDao;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionUpdater;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.fake.FakeTransactionCreatorImpl;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.identity.TransactionIdentity;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -19,7 +22,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class FakeTransactionDao implements TransactionDao {
 
-    private final List<TransactionEntity> transactions;
+    private final List<TransactionIdentity> transactions;
 
     private int saveCounter = 0;
 
@@ -29,33 +32,43 @@ public class FakeTransactionDao implements TransactionDao {
     private Instant createdTo;
 
     @Override
-    public TransactionEntity save(TransactionEntity transactionEntity) {
+    public TransactionIdentity save(TransactionIdentity transactionEntity) {
         saveCounter++;
         transactions.add(transactionEntity);
         return transactionEntity;
     }
 
     @Override
-    public Optional<TransactionEntity> find(String uuid) {
+    public Optional<TransactionIdentity> find(String uuid) {
         return transactions.stream()
                 .filter(t -> t.getUuid().equals(uuid))
                 .findFirst();
     }
 
     @Override
-    public List<TransactionEntity> findAll() {
+    public List<TransactionIdentity> findAll() {
         return List.of();
+    }
+
+    @Override
+    public TransactionCreator creator() {
+        return new FakeTransactionCreatorImpl();
+    }
+
+    @Override
+    public TransactionUpdater updater(TransactionIdentity identity) {
+        return null;
     }
 
 
     @Override
-    public Paged<TransactionEntity> findAll(Page page, Instant createdFrom, Instant createdTo) {
+    public Paged<TransactionIdentity> findAll(Page page, Instant createdFrom, Instant createdTo) {
         findAllWithPageAndFilterCounter++;
 
         this.createdFrom = createdFrom;
         this.createdTo = createdTo;
 
-        List<TransactionEntity> filtered = transactions.stream()
+        List<TransactionIdentity> filtered = transactions.stream()
                 .filter(t -> Optional.ofNullable(createdFrom)
                         .map(from -> t.getCreatedAt().compareTo(from) >= 0)
                         .orElse(true))
@@ -68,7 +81,7 @@ public class FakeTransactionDao implements TransactionDao {
 
         int size = page.size();
         int pageNo = page.page();
-        List<TransactionEntity> content = filtered.stream()
+        List<TransactionIdentity> content = filtered.stream()
                 .skip((long) pageNo * size)
                 .limit(size)
                 .toList();

@@ -15,6 +15,8 @@
         <module>money-transfer-aiva-core-transaction-dao</module>
         <module>money-transfer-aiva-core-transaction-dao-in-memory</module>
         <module>money-transfer-aiva-core-transaction-entity</module>
+        <module>money-transfer-aiva-core-transaction-identity</module>
+        <module>money-transfer-aiva-core-transaction-fake</module>
         <module>money-transfer-aiva-core-transaction-entity-embedded</module>
         <module>money-transfer-aiva-core-transaction-factory</module>
         <module>money-transfer-aiva-core-transaction-function</module>
