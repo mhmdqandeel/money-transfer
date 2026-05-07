@@ -21,6 +21,7 @@
         <module>money-transfer-aiva-core-account-factory</module>
         <module>money-transfer-aiva-core-account-factory-domain</module>
         <module>money-transfer-aiva-core-account-usecase</module>
+        <module>money-transfer-aiva-core-account-fake</module>
     </modules>
 
 

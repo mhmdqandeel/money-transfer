@@ -7,9 +7,9 @@ import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.Functio
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.page.PageRequest;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.page.PageResponse;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionDao;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.request.ListTransactionsRequest;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.response.TransactionDto;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.identity.TransactionIdentity;
 import lombok.AllArgsConstructor;
 
 import java.time.Instant;
@@ -37,18 +37,19 @@ public class ListTransactionsUseCase implements FunctionalUseCase<PageRequest<Li
         Instant createdTo = Optional.ofNullable(request.getRequest().createdTo())
                 .orElse(Instant.MAX);
 
-        Paged<TransactionEntity> pagedDto = transactionDao.findAll(Page.of(page, size, Direction.ASC),
+        Paged<TransactionIdentity> pagedDto = transactionDao.findAll(Page.of(page, size, Direction.ASC),
                 createdFrom,
                 createdTo);
         List<TransactionDto> content = pagedDto.content()
                 .stream()
-                .map(transactionEntity -> new TransactionDto(
-                        transactionEntity.getUuid(),
-                        transactionEntity.getDebitAccount().getAccountNumber(),
-                        transactionEntity.getAmount(),
-                        transactionEntity.getBeneficiaryValue(),
-                        transactionEntity.getBeneficiaryType().name(),
-                        transactionEntity.getCreatedAt()
+                .map(transaction -> new TransactionDto(
+
+                        transaction.getUuid(),
+                        transaction.getDebitAccount().getAccountNumber(),
+                        transaction.getAmount(),
+                        transaction.getBeneficiaryValue(),
+                        transaction.getBeneficiaryType().name(),
+                        transaction.getCreatedAt()
                 ))
                 .toList();
         return new PageResponse<>(

@@ -1,20 +1,18 @@
 package com.progressoft.aiva.induction.money.transfer.core.transaction.usecase.main;
 
-import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
 import com.progressoft.aiva.induction.money.transfer.core.account.factory.domain.AccountUseCaseDomainFactory;
 import com.progressoft.aiva.induction.money.transfer.core.account.factory.domain.request.DeductAmountRequest;
+import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.ServerInternalError;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.FunctionalUseCase;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionDao;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.request.MakeTransactionRequest;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.function.AmountValidator;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.function.BeneficiaryValidator;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.identity.TransactionIdentity;
 import lombok.AllArgsConstructor;
 
-import java.time.Instant;
 import java.util.List;
-import java.util.UUID;
 
 
 /**
@@ -37,18 +35,21 @@ public class MakeTransactionUseCase implements FunctionalUseCase<MakeTransaction
                 .orElseThrow(() -> new ServerInternalError("Undefined Beneficiary Type: " + request.beneficiaryType()))
                 .validate(request.beneficiaryValue());
 
-        AccountEntity account = accountUseCaseDomainFactory.findAccountByAccountNumberUseCase()
+        AccountIdentity account = accountUseCaseDomainFactory.findAccountByAccountNumberUseCase()
                 .execute(request.debitAccountNo());
 
-        AccountEntity updatedAccount = accountUseCaseDomainFactory.deductAmountUseCase()
+        AccountIdentity updatedAccount = accountUseCaseDomainFactory.deductAmountUseCase()
                 .execute(new DeductAmountRequest(account, request.amount()));
-        TransactionEntity savedTransaction = transactionDao.save(
-                new TransactionEntity(UUID.randomUUID().toString(),
-                        updatedAccount,
-                        request.amount(),
-                        request.beneficiaryType(),
-                        request.beneficiaryValue(),
-                        Instant.now()));
+
+        TransactionIdentity savedTransaction = transactionDao.save(
+                transactionDao.creator()
+                        .amount(request.amount())
+                        .debitAccount(updatedAccount)
+                        .beneficiaryType(request.beneficiaryType())
+                        .beneficiaryValue(request.beneficiaryValue())
+                        .create()
+        );
+
         return savedTransaction.getUuid();
     }
 

@@ -14,12 +14,22 @@
     <dependencies>
         <dependency>
             <groupId>${project.parent.groupId}</groupId>
-            <artifactId>money-transfer-aiva-core-transaction-entity</artifactId>
+            <artifactId>money-transfer-aiva-core-shared-dao</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
             <groupId>${project.parent.groupId}</groupId>
-            <artifactId>money-transfer-aiva-core-shared-dao</artifactId>
+            <artifactId>money-transfer-aiva-core-transaction-entity-embedded</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>${project.parent.groupId}</groupId>
+            <artifactId>money-transfer-aiva-core-account-identity</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>${project.parent.groupId}</groupId>
+            <artifactId>money-transfer-aiva-core-transaction-identity</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
     </dependencies>
