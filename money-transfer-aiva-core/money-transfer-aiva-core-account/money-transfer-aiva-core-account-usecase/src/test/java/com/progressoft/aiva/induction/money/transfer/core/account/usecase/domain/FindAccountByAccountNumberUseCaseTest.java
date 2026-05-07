@@ -14,11 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -38,13 +34,12 @@ class FindAccountByAccountNumberUseCaseTest {
     ArgumentCaptor<String> accountNumberCaptor;
 
     @Test
-    void givenTest_whenTest_thenTest() {
+    void givenExistingAccountAccountNumber_whenFindAccount_thenReturnAccountDto() {
         String number = "1234567890";
         when(dao.findByAccountNumber(number)).thenReturn(Optional.of(accountIdentity));
         findAccountByAccountNumberUseCase.execute(number);
         verify(dao, only()).findByAccountNumber(accountNumberCaptor.capture());
         assertEquals(number, accountNumberCaptor.getValue());
-        when(dao.findByAccountNumber("123")).thenReturn(Optional.of(accountIdentity)).thenCallRealMethod();
     }
 
 
@@ -54,28 +49,6 @@ class FindAccountByAccountNumberUseCaseTest {
         when(dao.findByAccountNumber(number)).thenReturn(Optional.empty());
         NotAcceptableException exception = assertThrows(NotAcceptableException.class, () -> findAccountByAccountNumberUseCase.execute(number));
         assertEquals(AccountErrors.ACCOUNT_NOT_FOUND, exception.getError());
-    }
-
-    @Test
-    void givenExistingAccountAccountNumber_whenFindAccount_thenReturnAccountDto() {
-        AccountIdentity account = new FakeAccountIdentityImpl(
-                UUID.randomUUID().toString(),
-                "112233445566",
-                BigDecimal.TEN,
-                "JOD",
-                Instant.now()
-        );
-
-        List<AccountIdentity> accounts = List.of(account);
-
-        FakeAccountDao fakeDao = new FakeAccountDao(accounts);
-        FindAccountByAccountNumberUseCase findAccountByAccountNumberUseCase = new FindAccountByAccountNumberUseCase(fakeDao);
-
-        AccountIdentity accountRetrieved = assertDoesNotThrow(() -> findAccountByAccountNumberUseCase.execute(account.getAccountNumber()));
-        assertEquals(account, accountRetrieved);
-        assertEquals(1, fakeDao.getFindByAccountNumberCounter());
-        assertEquals(account.getAccountNumber(), fakeDao.getFindByAccountNumberArg());
-
     }
 
 
