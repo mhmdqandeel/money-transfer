@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: money-transfer
+
+spec:
+  replicas: {{ .Values.global.moneyTransfer.replicas }}
+
+  selector:
+    matchLabels:
+      app: money-transfer
+
+  template:
+    metadata:
+      labels:
+        app: money-transfer
+
+    spec:
+      containers:
+        - name: money-transfer
+
+          image: "{{ .Values.global.moneyTransfer.image.repository }}:{{ .Values.global.moneyTransfer.image.tag }}"
+
+          ports:
+            - containerPort: 8080
+
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://db:3306/money_transfer
+
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: {{ .Values.global.mysql.rootPassword | quote }}
+
+            - name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              value: none
+
+            - name: SPRING_LIQUIBASE_ENABLED
+              value: "true"
+
+            - name: ACCOUNT_LOADER_BASE_URL
+              value: http://accounts-loader:8081/api/v1/accounts

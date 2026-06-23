@@ -9,10 +9,6 @@ import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.Supplie
 
 import java.util.List;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **16:09, Monday, 4/20/26**
- */
 public class AccountUseCaseFactoryImpl implements AccountUseCaseFactory {
 
     private final ListAccountUseCase listAccountUseCase;

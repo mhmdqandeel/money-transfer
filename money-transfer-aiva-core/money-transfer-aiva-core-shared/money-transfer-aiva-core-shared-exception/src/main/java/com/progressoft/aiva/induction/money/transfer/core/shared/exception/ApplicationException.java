@@ -5,10 +5,6 @@ import com.progressoft.aiva.induction.money.transfer.core.shared.exception.data.
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **16:54, Sunday, 4/19/26**
- */
 @Getter
 @AllArgsConstructor
 public class ApplicationException extends RuntimeException {

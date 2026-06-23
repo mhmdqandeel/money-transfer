@@ -1,14 +1,14 @@
 package com.progressoft.aiva.induction.money.transfer.core.account.fakes;
 
 import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
-import com.progressoft.aiva.induction.money.transfer.core.shared.entity.Entity;
+import com.progressoft.aiva.induction.money.transfer.core.shared.entity.BaseEntity;
 import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 
 @Getter
-public class FakeAccountIdentityImpl extends Entity implements AccountIdentity {
+public class FakeAccountIdentityImpl extends BaseEntity implements AccountIdentity {
     private String accountNumber;
     private BigDecimal balance;
     private String currency;

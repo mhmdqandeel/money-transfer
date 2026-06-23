@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: accounts-loader
+
+spec:
+  replicas: {{ .Values.global.accountsLoader.replicas }}
+
+  selector:
+    matchLabels:
+      app: accounts-loader
+
+  template:
+    metadata:
+      labels:
+        app: accounts-loader
+
+    spec:
+      containers:
+        - name: accounts-loader
+
+          image: "{{ .Values.global.accountsLoader.image.repository }}:{{ .Values.global.accountsLoader.image.tag }}"
+
+          ports:
+            - containerPort: 8081
+
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://db:3306/account_schema
+
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: {{ .Values.global.mysql.rootPassword | quote }}
+
+            - name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              value: none
+
+            - name: SPRING_LIQUIBASE_ENABLED
+              value: "true"

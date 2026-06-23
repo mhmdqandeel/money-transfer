@@ -4,10 +4,7 @@ import com.progressoft.aiva.induction.money.transfer.core.account.identity.Accou
 
 import java.math.BigDecimal;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **15:46, Sunday, 4/26/26**
- */
+
 public record DeductAmountRequest(AccountIdentity account,
                                   BigDecimal amount) {
 }

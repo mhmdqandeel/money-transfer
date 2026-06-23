@@ -15,6 +15,12 @@
         <module>money-transfer-aiva-core-account</module>
         <module>money-transfer-aiva-core-transaction</module>
         <module>money-transfer-aiva-core-shared</module>
+        <module>money-transfer-aiva-core-reverted-transaction</module>
+        <module>money-transfer-aiva-core-account/money-transfer-aiva-core-account-dao-jpa</module>
+        <module>money-transfer-aiva-core-user</module>
+        <module>money-transfer-aiva-core-user-token</module>
+        <module>money-transfer-aiva-core-user-token/money-transfer-aiva-core-user-token-entity</module>
+        <module>money-transfer-aiva-core-user-token/money-transfer-aiva-core-user-token-embeded-entity</module>
     </modules>
 
 

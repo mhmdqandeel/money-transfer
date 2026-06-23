@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <!-- 1. Add USER.TYPE column -->
+    <changeSet id="20260603-01-add-user-type" author="chatgpt">
+        <addColumn tableName="users">
+            <column name="type" type="VARCHAR(50)"/>
+        </addColumn>
+
+        <!-- optional default value -->
+        <update tableName="users">
+            <column name="type" value="CUSTOMER"/>
+            <where>type IS NULL</where>
+        </update>
+    </changeSet>
+
+    <!-- 2. Add USER_TOKEN.STATUS column -->
+    <changeSet id="20260603-02-add-token-status" author="chatgpt">
+        <addColumn tableName="user_token">
+            <column name="status" type="VARCHAR(50)"/>
+        </addColumn>
+
+        <update tableName="user_token">
+            <column name="status" value="ACTIVE"/>
+            <where>status IS NULL</where>
+        </update>
+    </changeSet>
+
+    <!-- 3. Add USER_TOKEN.LAST_USED_AT column -->
+    <changeSet id="20260603-03-add-token-last-used-at" author="chatgpt">
+        <addColumn tableName="user_token">
+            <column name="last_used_at" type="TIMESTAMP"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

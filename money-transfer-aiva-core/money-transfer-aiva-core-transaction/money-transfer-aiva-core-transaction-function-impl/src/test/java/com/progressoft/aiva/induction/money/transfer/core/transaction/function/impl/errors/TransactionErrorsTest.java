@@ -3,10 +3,6 @@ package com.progressoft.aiva.induction.money.transfer.core.transaction.function.
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **12:00, Monday, 4/20/26**
- */
 class TransactionErrorsTest {
 
     @Test

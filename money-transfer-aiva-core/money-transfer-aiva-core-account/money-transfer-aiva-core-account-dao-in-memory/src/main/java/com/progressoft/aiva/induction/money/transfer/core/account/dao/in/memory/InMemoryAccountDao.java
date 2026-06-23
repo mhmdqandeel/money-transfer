@@ -4,17 +4,13 @@ package com.progressoft.aiva.induction.money.transfer.core.account.dao.in.memory
 import com.progressoft.aiva.induction.money.transfer.core.account.dao.AccountCreator;
 import com.progressoft.aiva.induction.money.transfer.core.account.dao.AccountDao;
 import com.progressoft.aiva.induction.money.transfer.core.account.dao.AccountUpdater;
-import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
+import com.progressoft.aiva.induction.money.transfer.core.account.entity.Account;
 import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **11:38, Monday, 4/13/26**
- */
 public class InMemoryAccountDao implements AccountDao {
 
     private final List<AccountIdentity> accounts;
@@ -45,6 +41,11 @@ public class InMemoryAccountDao implements AccountDao {
     }
 
     @Override
+    public boolean existsByAccountNumber(String accountNumber) {
+        return false;
+    }
+
+    @Override
     public List<AccountIdentity> findAll() {
         return Collections.unmodifiableList(accounts);
     }
@@ -56,6 +57,6 @@ public class InMemoryAccountDao implements AccountDao {
 
     @Override
     public AccountUpdater updater(AccountIdentity identity) {
-        return new AccountUpdaterImpl(((AccountEntity) identity));
+        return new AccountUpdaterImpl(((Account) identity));
     }
 }

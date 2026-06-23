@@ -17,6 +17,8 @@
         <module>money-transfer-aiva-core-shared-dao</module>
         <module>money-transfer-aiva-core-shared-entity</module>
         <module>money-transfer-aiva-core-shared-identity</module>
+        <module>money-transfer-aiva-core-shared-transaction-exec</module>
+        <module>money-transfer-aiva-core-shared-port</module>
     </modules>
 
 

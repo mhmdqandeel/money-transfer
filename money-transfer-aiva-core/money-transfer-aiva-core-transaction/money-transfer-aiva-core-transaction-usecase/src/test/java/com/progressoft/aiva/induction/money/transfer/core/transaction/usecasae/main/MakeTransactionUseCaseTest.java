@@ -8,8 +8,9 @@ import com.progressoft.aiva.induction.money.transfer.core.shared.exception.NotAc
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.ServerInternalError;
 import com.progressoft.aiva.induction.money.transfer.core.shared.exception.data.DefaultErrorMessage;
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.FunctionalUseCase;
+import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.TransactionExecuter;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.embedded.BeneficiaryType;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.request.MakeTransactionRequest;
+import com.progressoft.aiva.induction.money.transfer.core.reverted.transaction.factory.request.MakeTransactionRequest;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.function.BeneficiaryValidator;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeAccountUseCaseDomainFactory;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.usecasae.fakes.FakeInvalidBeneficiaryValidator;
@@ -37,18 +38,33 @@ class MakeTransactionUseCaseTest {
     private int validFindAccountByAccountNumberUseCaseCounter;
     private int validDeductFromAccountUseCaseCounter;
 
+    private TransactionExecuter getSimpleTransactionExecuter() {
+        return new TransactionExecuter() {
+            @Override
+            public <T> T execute(java.util.function.Supplier<T> supplier) {
+                return supplier.get();
+            }
+
+            @Override
+            public void executeWithoutResult(Runnable runnable) {
+                runnable.run();
+            }
+        };
+    }
+
     @Test
     void givenInvalidAmount_whenExecute_thenThrowException() {
         FakeTransactionDao transactionDao = new FakeTransactionDao(new ArrayList<>());
         MakeTransactionUseCase useCase = new MakeTransactionUseCase(
                 new FakeInvalidAmountValidator(),
                 List.of(new FakeValidBeneficiaryValidator()),
-                new FakeAccountUseCaseDomainFactory(null, null),
-                transactionDao
+                new FakeAccountUseCaseDomainFactory(null,null, null),
+                transactionDao,
+                getSimpleTransactionExecuter()
         );
 
         MakeTransactionRequest invalidRequest = new MakeTransactionRequest(
-                "ACN", "Rashed", BeneficiaryType.ALIAS, BigDecimal.TEN
+                "ACN", "Rashed", BeneficiaryType.ALIAS.name(), BigDecimal.TEN
         );
 
         var badRequestException = assertThrows(BadRequestException.class, () -> useCase.execute(invalidRequest));
@@ -63,12 +79,13 @@ class MakeTransactionUseCaseTest {
         MakeTransactionUseCase useCase = new MakeTransactionUseCase(
                 new FakeValidAmountValidator(),
                 List.of(new FakeInvalidBeneficiaryValidator()),
-                new FakeAccountUseCaseDomainFactory(null, null),
-                transactionDao
+                new FakeAccountUseCaseDomainFactory(null, null, null),
+                transactionDao,
+                getSimpleTransactionExecuter()
         );
 
         MakeTransactionRequest invalidRequest = new MakeTransactionRequest(
-                "ACN", "Rashed", BeneficiaryType.ALIAS, BigDecimal.TEN
+                "ACN", "Rashed", BeneficiaryType.ALIAS.name(), BigDecimal.TEN
         );
 
         var badRequestException = assertThrows(BadRequestException.class, () -> useCase.execute(invalidRequest));
@@ -91,13 +108,14 @@ class MakeTransactionUseCaseTest {
                     public void validate(String input) {
                     }
                 }),
-                new FakeAccountUseCaseDomainFactory(null, null),
-                transactionDao
+                new FakeAccountUseCaseDomainFactory(null, null, null),
+                transactionDao,
+                getSimpleTransactionExecuter()
         );
 
         MakeTransactionRequest invalidRequest = new MakeTransactionRequest("ACN",
                 "Rashed",
-                BeneficiaryType.IBAN, // No impl for IBAN
+                BeneficiaryType.IBAN.name(), // No impl for IBAN
                 BigDecimal.TEN);
 
         var serverInternalError = assertThrows(ServerInternalError.class, () -> useCase.execute(invalidRequest));
@@ -112,11 +130,12 @@ class MakeTransactionUseCaseTest {
                 new FakeValidAmountValidator(),
                 List.of(new FakeValidBeneficiaryValidator()),
                 new FakeAccountUseCaseDomainFactory(
-                        invalidFindAccountByAccountNumberUseCase(), null),
-                transactionDao
+                        invalidFindAccountByAccountNumberUseCase(), null, null),
+                transactionDao,
+                getSimpleTransactionExecuter()
         );
         MakeTransactionRequest invalidAccountNoRequest = new MakeTransactionRequest(
-                "I_DON'T_EXIST", "Rashed", BeneficiaryType.ALIAS, BigDecimal.TEN
+                "I_DON'T_EXIST", "Rashed", BeneficiaryType.ALIAS.name(), BigDecimal.TEN
         );
 
         var notAcceptableException = assertThrows(NotAcceptableException.class, () -> useCase.execute(invalidAccountNoRequest));
@@ -132,12 +151,14 @@ class MakeTransactionUseCaseTest {
                 List.of(new FakeValidBeneficiaryValidator()),
                 new FakeAccountUseCaseDomainFactory(
                         validFindAccountByAccountNumberUseCase(),
-                        invalidDeductFromAccountUseCase()),
-                transactionDao
+                        invalidDeductFromAccountUseCase(),
+                        null),
+                transactionDao,
+                getSimpleTransactionExecuter()
         );
 
         MakeTransactionRequest invalidAccountNoRequest = new MakeTransactionRequest(
-                "Rashed-100", "Rashed", BeneficiaryType.ALIAS, BigDecimal.TEN
+                "Rashed-100", "Rashed", BeneficiaryType.ALIAS.name(), BigDecimal.TEN
         );
 
         var notAcceptableException = assertThrows(NotAcceptableException.class, () -> useCase.execute(invalidAccountNoRequest));
@@ -156,12 +177,14 @@ class MakeTransactionUseCaseTest {
                 List.of(fakeValidBeneficiaryValidator),
                 new FakeAccountUseCaseDomainFactory(
                         validFindAccountByAccountNumberUseCase(),
-                        validDeductFromAccountUseCase()),
-                transactionDao
+                        validDeductFromAccountUseCase(),
+                        null),
+                transactionDao,
+                getSimpleTransactionExecuter()
         );
 
         MakeTransactionRequest validRequest = new MakeTransactionRequest(
-                "Rashed-100", "Rashed", BeneficiaryType.ALIAS, BigDecimal.TEN
+                "Rashed-100", "Rashed", BeneficiaryType.ALIAS.name(), BigDecimal.TEN
         );
 
         String transactionUuid = assertDoesNotThrow(() -> useCase.execute(validRequest));

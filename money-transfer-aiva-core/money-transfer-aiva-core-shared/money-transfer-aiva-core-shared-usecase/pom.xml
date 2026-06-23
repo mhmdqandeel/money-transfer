@@ -11,5 +11,10 @@
 
     <artifactId>money-transfer-aiva-core-shared-usecase</artifactId>
 
-
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+    </dependencies>
 </project>

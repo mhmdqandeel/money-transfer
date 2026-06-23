@@ -28,10 +28,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **11:12, Monday, 4/27/26**
- */
 public class MoneyTransferContext {
 
     private final static int MIN_ALIAS_LENGTH = 5;
@@ -58,7 +54,9 @@ public class MoneyTransferContext {
                 amountValidator,
                 beneficiaryValidatorList,
                 accountUseCaseDomainFactory,
-                transactionDao
+                transactionDao,
+                null,
+                null
         );
         CLIApp cliApp = new CLIApp(accountUseCaseFactory, transactionUseCaseFactory);
 
@@ -80,6 +78,8 @@ public class MoneyTransferContext {
         } catch (URISyntaxException e) {
             throw new ServerInternalError(DefaultErrorMessage.of("", e.getMessage()));
         }
+
+
     }
 
 }

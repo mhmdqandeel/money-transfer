@@ -1,0 +1,7 @@
+min:
+  alias:
+    length : 5
+
+max:
+  alias:
+    length : 20

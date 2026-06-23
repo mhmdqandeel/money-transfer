@@ -1,0 +1,47 @@
+min:
+  alias:
+    length : 5
+
+max:
+  alias:
+    length : 20
+
+
+logging:
+  level:
+    com.progressoft: DEBUG
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3307/money_transfer
+    username: root
+    password: P@sword
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+
+token:
+  expiration:
+    minutes: 60
+
+
+  number:
+    of:
+      tokens:
+        to:
+          keep: 2
+
+jwt:
+  secret: 9f3c7c2d6a8b4e1f7c0d9a2b6e5f1c3d8a7b9e2f4c6d1a8b0c9e3f5a7d2b6c8
+
+account-loader:
+  base-url: http://localhost:8081/api/v1/accounts

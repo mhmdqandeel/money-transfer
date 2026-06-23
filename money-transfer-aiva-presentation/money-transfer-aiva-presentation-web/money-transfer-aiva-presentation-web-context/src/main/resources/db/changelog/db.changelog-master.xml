@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <include file="generated-changelog.xml"
+             relativeToChangelogFile="true"/>
+    <include
+            file="changes/create-users-table.xml"
+            relativeToChangelogFile="true"/>
+
+    <include
+            file="changes/insert-users.xml"
+            relativeToChangelogFile="true"/>
+
+    <include
+            file="changes/create-user-token-table.xml"
+            relativeToChangelogFile="true"/>
+
+    <include
+            file="changes/update-user-and-user-token-tables.xml"
+            relativeToChangelogFile="true"/>
+
+    <include file="changes/update-use-token-table.xml"
+             relativeToChangelogFile="true"/>
+</databaseChangeLog>

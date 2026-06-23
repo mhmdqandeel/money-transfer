@@ -1,8 +1,9 @@
 package com.progressoft.aiva.induction.money.transfer.core.transaction.dao.in.memory;
 
+import com.progressoft.aiva.induction.money.transfer.core.account.entity.Account;
 import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.dao.TransactionCreator;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.TransactionEntity;
+import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.Transaction;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.embedded.BeneficiaryType;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.identity.TransactionIdentity;
 
@@ -12,14 +13,14 @@ import java.util.UUID;
 
 public class TransactionCreatorImpl implements TransactionCreator {
 
-    private AccountIdentity debitAccount;
+    private Account debitAccount;
     private BigDecimal amount;
     private BeneficiaryType beneficiaryType;
     private String beneficiaryValue;
 
     @Override
     public TransactionCreator debitAccount(AccountIdentity debitAccount) {
-        this.debitAccount = debitAccount;
+        this.debitAccount = (Account) debitAccount;
         return this;
     }
 
@@ -43,7 +44,7 @@ public class TransactionCreatorImpl implements TransactionCreator {
 
     @Override
     public TransactionIdentity create() {
-        return new TransactionEntity(
+        return new Transaction(
                 UUID.randomUUID().toString(),
                 debitAccount,
                 amount,

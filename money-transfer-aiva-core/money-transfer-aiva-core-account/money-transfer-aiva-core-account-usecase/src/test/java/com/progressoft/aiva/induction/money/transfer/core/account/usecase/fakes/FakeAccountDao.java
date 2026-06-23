@@ -48,6 +48,11 @@ public class FakeAccountDao implements AccountDao {
                 .findFirst();
     }
 
+    @Override
+    public boolean existsByAccountNumber(String accountNumber) {
+        return false;
+    }
+
 
     @Override
     public List<AccountIdentity> findAll() {

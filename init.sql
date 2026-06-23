@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS account_schema;
+CREATE DATABASE IF NOT EXISTS money_transfer;

@@ -22,6 +22,8 @@
         <module>money-transfer-aiva-core-transaction-function</module>
         <module>money-transfer-aiva-core-transaction-function-impl</module>
         <module>money-transfer-aiva-core-transaction-usecase</module>
+        <module>money-transfer-aiva-core-transaction-port</module>
+        <module>money-transfer-aiva-core-transaction-dao-jpa</module>
     </modules>
 
 

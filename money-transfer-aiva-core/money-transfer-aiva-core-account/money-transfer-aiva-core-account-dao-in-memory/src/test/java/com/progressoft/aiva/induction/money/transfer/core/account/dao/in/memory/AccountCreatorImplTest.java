@@ -1,6 +1,6 @@
 package com.progressoft.aiva.induction.money.transfer.core.account.dao.in.memory;
 
-import com.progressoft.aiva.induction.money.transfer.core.account.entity.AccountEntity;
+import com.progressoft.aiva.induction.money.transfer.core.account.entity.Account;
 import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +13,7 @@ class AccountCreatorImplTest {
 
     @Test
     void givenAccountAttributes_whenCreate_thenReturnAccount() {
-        AccountEntity account = new AccountEntity(
+        Account account = new Account(
                 "123",
                 "123",
                 BigDecimal.TEN,

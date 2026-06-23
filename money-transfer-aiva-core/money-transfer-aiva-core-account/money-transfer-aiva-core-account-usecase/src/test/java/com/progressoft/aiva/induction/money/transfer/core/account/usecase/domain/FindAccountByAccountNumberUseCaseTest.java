@@ -50,6 +50,4 @@ class FindAccountByAccountNumberUseCaseTest {
         NotAcceptableException exception = assertThrows(NotAcceptableException.class, () -> findAccountByAccountNumberUseCase.execute(number));
         assertEquals(AccountErrors.ACCOUNT_NOT_FOUND, exception.getError());
     }
-
-
 }

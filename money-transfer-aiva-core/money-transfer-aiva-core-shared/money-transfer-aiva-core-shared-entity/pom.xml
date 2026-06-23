@@ -12,4 +12,10 @@
     <artifactId>money-transfer-aiva-core-shared-entity</artifactId>
 
 
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+        </dependency>
+    </dependencies>
 </project>

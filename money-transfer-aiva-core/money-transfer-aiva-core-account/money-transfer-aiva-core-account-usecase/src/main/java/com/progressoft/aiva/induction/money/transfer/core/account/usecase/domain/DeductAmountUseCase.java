@@ -10,10 +10,6 @@ import lombok.AllArgsConstructor;
 
 import java.math.BigDecimal;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **15:50, Sunday, 4/26/26**
- */
 @AllArgsConstructor
 public class DeductAmountUseCase implements FunctionalUseCase<DeductAmountRequest, AccountIdentity> {
 

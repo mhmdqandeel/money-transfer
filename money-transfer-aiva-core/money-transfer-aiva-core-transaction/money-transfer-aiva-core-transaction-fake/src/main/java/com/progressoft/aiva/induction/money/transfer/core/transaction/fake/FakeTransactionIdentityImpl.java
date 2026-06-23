@@ -1,7 +1,7 @@
 package com.progressoft.aiva.induction.money.transfer.core.transaction.fake;
 
 import com.progressoft.aiva.induction.money.transfer.core.account.identity.AccountIdentity;
-import com.progressoft.aiva.induction.money.transfer.core.shared.entity.Entity;
+import com.progressoft.aiva.induction.money.transfer.core.shared.entity.BaseEntity;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.embedded.BeneficiaryType;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.identity.TransactionIdentity;
 import lombok.Getter;
@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 
 @Getter
-public class FakeTransactionIdentityImpl extends Entity implements TransactionIdentity {
+public class FakeTransactionIdentityImpl extends BaseEntity implements TransactionIdentity {
 
     private AccountIdentity debitAccount;
     private BigDecimal amount;

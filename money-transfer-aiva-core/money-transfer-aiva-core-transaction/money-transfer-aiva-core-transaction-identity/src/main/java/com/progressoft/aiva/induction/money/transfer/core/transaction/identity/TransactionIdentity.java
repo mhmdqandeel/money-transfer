@@ -6,11 +6,6 @@ import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.emb
 
 import java.math.BigDecimal;
 
-
-/**
- * @author By **Saif Al-Naimat**
- * @at **16:09, Monday, 4/27/26**
- */
 public interface TransactionIdentity extends Identity {
     AccountIdentity getDebitAccount();
     BigDecimal getAmount();

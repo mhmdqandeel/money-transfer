@@ -16,10 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **12:34, Tuesday, 4/21/26**
- */
 class InMemoryAccountDaoTest {
 
     private List<AccountIdentity> accountStorage;

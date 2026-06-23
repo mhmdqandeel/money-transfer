@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: money-transfer-ingress
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+    - host: aiva.local
+
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+
+            backend:
+              service:
+                name: money-transfer
+                port:
+                  number: 8080

@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: mysql:9.7
+    container_name: mysql-db
+    restart: unless-stopped
+
+    ports:
+      - "3307:3306"
+
+    environment:
+      MYSQL_ROOT_PASSWORD: P@sword
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pP@sword"]
+#      interval: 10s
+#      timeout: 5s
+#      retries: 10
+
+  data-loader:
+    image: mhmadqandeel/accounts-loader-service-aiva-app:v1
+    container_name: accounts-loader-service-aiva
+    restart: on-failure
+
+    ports:
+      - "8081:8081"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/account_schema
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: P@sword
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+      SPRING_LIQUIBASE_ENABLED: "true"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    image: mhmadqandeel/money-transfer-aiva-app:v1
+    container_name: money-transfer-aiva
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/money_transfer
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: P@sword
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+      SPRING_LIQUIBASE_ENABLED: "true"
+
+      ACCOUNT_LOADER_BASE_URL: http://data-loader:8081/api/v1/accounts
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+      data-loader:
+        condition: service_started
+
+volumes:
+  mysql_data:

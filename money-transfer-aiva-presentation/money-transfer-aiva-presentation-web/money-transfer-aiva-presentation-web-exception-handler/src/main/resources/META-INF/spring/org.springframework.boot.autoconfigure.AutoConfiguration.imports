@@ -1,0 +1,2 @@
+com.progressoft.aiva.induction.money.transfer.presentation.web.exception.handler.OnlyCodeExceptionHandler
+com.progressoft.aiva.induction.money.transfer.presentation.web.exception.handler.OnlyMessageExceptionHandler

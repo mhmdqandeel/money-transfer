@@ -4,14 +4,12 @@ import com.progressoft.aiva.induction.money.transfer.core.shared.exception.data.
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **15:39, Sunday, 4/26/26**
- */
 @Getter
 @AllArgsConstructor
 public enum TransactionErrors implements ErrorMessage {
-    ;
+
+    TRANSACTION_NOT_FOUND("MT-TRANS-UCASE-1000", "The transaction not founded");
+
     private final String code;
     private final String message;
 

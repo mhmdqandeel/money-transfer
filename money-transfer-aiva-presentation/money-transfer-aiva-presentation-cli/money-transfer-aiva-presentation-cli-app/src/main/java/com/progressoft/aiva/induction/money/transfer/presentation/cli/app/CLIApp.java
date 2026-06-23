@@ -7,9 +7,9 @@ import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.page.Pa
 import com.progressoft.aiva.induction.money.transfer.core.shared.usecase.page.PageResponse;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.entity.embedded.BeneficiaryType;
 import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.TransactionUseCaseFactory;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.request.ListTransactionsRequest;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.request.MakeTransactionRequest;
-import com.progressoft.aiva.induction.money.transfer.core.transaction.factory.response.TransactionDto;
+import com.progressoft.aiva.induction.money.transfer.core.reverted.transaction.factory.request.ListTransactionsRequest;
+import com.progressoft.aiva.induction.money.transfer.core.reverted.transaction.factory.request.MakeTransactionRequest;
+import com.progressoft.aiva.induction.money.transfer.core.reverted.transaction.factory.response.TransactionDto;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -19,10 +19,6 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **11:19, Monday, 4/27/26**
- */
 public class CLIApp {
 
     private final Scanner scanner;
@@ -188,7 +184,7 @@ public class CLIApp {
         scanner.nextLine(); // consume newline
 
         String txnId = transactionUseCaseFactory.makeTransactionUseCase().execute(
-                new MakeTransactionRequest(debitAccount, beneficiary, beneficiaryType, amount));
+                new MakeTransactionRequest(debitAccount, beneficiary, beneficiaryType.name(), amount));
         System.out.println("Transaction created with ID: " + txnId);
     }
 

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="create-user-token-table" author="mohammad">
+
+        <createTable tableName="user_token">
+
+            <column name="uuid" type="varchar(255)">
+                <constraints primaryKey="true"
+                             nullable="false"/>
+            </column>
+
+            <column name="created_at" type="datetime(6)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="user_uuid" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="token" type="varchar(255)">
+                <constraints nullable="false"
+                             unique="true"/>
+            </column>
+
+            <column name="expires_at" type="datetime(6)">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <addForeignKeyConstraint
+                constraintName="fk_user_token_user"
+                baseTableName="user_token"
+                baseColumnNames="user_uuid"
+                referencedTableName="users"
+                referencedColumnNames="uuid"/>
+
+    </changeSet>
+
+</databaseChangeLog>

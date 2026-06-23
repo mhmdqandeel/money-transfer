@@ -54,11 +54,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
-                <version>3.8.0</version>
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.progressoft.aiva.induction.money.transfer.presentation.cli.context.Main</mainClass>
+                            <mainClass>com.progressoft.aiva.induction.money.transfer.presentation.cli.com.progressoft.aiva.induction.money.transfer.presentation.cli.context.spring.Main</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>

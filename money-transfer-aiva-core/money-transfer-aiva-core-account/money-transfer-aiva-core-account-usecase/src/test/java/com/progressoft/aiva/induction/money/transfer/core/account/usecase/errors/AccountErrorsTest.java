@@ -4,10 +4,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * @author By **Saif Al-Naimat**
- * @at **13:17, Tuesday, 4/21/26**
- */
 class AccountErrorsTest {
 
     @Test
